@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { workspaceSchema } from './business';
 import { receiptChanges, type Receipt, type ClientPageData } from './client-links';
+import { readAll } from './read-all';
 export const validToken = (token: string) => /^[A-Za-z0-9_-]{43}$/.test(token);
 export const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
 export function anonymousClient(hash?: string) {
@@ -25,18 +26,22 @@ export async function reconcileReceipts(client: SupabaseClient) {
     .single();
   if (error) throw new Error('Receipt sync unavailable');
   const w = workspaceSchema.parse(workspace.data);
-  const { data: links, error: linksError } = await client
-    .from('itz_client_links')
-    .select('id,document_id')
-    .is('disabled_at', null);
+  const { data: links, error: linksError } = await readAll<{ id: string; document_id: string }>(
+    (from, to) =>
+      client
+        .from('itz_client_links')
+        .select('id,document_id')
+        .is('disabled_at', null)
+        .order('id')
+        .range(from, to),
+  );
   if (linksError) throw new Error('Receipt sync unavailable');
   for (const link of links || []) {
     const doc = w.documents.find((d) => d.id === link.document_id);
     if (!doc) continue;
-    const { data: receipts, error: receiptError } = await client
-      .from('itz_receipts')
-      .select('*')
-      .eq('link_id', link.id);
+    const { data: receipts, error: receiptError } = await readAll<Receipt>((from, to) =>
+      client.from('itz_receipts').select('*').eq('link_id', link.id).order('id').range(from, to),
+    );
     if (receiptError) throw new Error('Receipt sync unavailable');
     const changes = receiptChanges(doc, receipts as Receipt[]);
     const { error: syncError } = await client.rpc('itz_sync_receipts', {

@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Archive,
   ArrowLeft,
@@ -28,6 +28,7 @@ import {
 } from '@/lib/client-lab';
 import { LabChanges, LabPreview, LabSpecControls, LabFormField as Field } from './lab-design';
 import { Empty, Modal, SectionTitle } from './ui';
+import { announceSharedChange, useSharedRefresh } from '@/lib/shared-refresh';
 
 export function ClientLab({
   clients,
@@ -45,6 +46,7 @@ export function ClientLab({
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [refreshError, setRefreshError] = useState('');
   const [notice, setNotice] = useState('');
   const [createOpen, setCreateOpen] = useState(false);
   const [recipient, setRecipient] = useState('');
@@ -54,9 +56,14 @@ export function ClientLab({
   const [review, setReview] = useState<LabSubmission | null>(null);
   const [reviewNote, setReviewNote] = useState('');
   const [reviewStatus, setReviewStatus] = useState<LabSubmission['status']>('reviewed');
+  const [remoteChanged, setRemoteChanged] = useState(false);
+  const tags = useRef(new Map<string, string>());
+  const requestSequence = useRef(0);
   const dirty =
     !!selected &&
     (JSON.stringify(draft) !== JSON.stringify(selected.draft) || notes !== selected.internal_notes);
+  const current = useRef({ selected, dirty, busy, review, createOpen, archived });
+  current.current = { selected, dirty, busy, review, createOpen, archived };
   useEffect(() => {
     onDirtyChange?.(dirty);
     return () => onDirtyChange?.(false);
@@ -68,17 +75,51 @@ export function ClientLab({
     window.addEventListener('beforeunload', leave);
     return () => window.removeEventListener('beforeunload', leave);
   }, [dirty]);
-  async function load(id?: string, includeArchived = archived) {
+  async function load(
+    id?: string,
+    includeArchived = archived,
+    background = false,
+    signal?: AbortSignal,
+  ) {
+    const sequence = ++requestSequence.current;
     const query = new URLSearchParams();
     if (id) query.set('id', id);
     if (includeArchived) query.set('archived', '1');
-    const response = await fetch(`/api/client-lab?${query}`, { cache: 'no-store' });
+    const key = query.toString();
+    const tag = tags.current.get(key);
+    const response = await fetch(`/api/client-lab?${query}`, {
+      cache: 'no-store',
+      signal,
+      headers: background && tag ? { 'If-None-Match': tag } : {},
+    });
+    if (response.status === 304) {
+      if (!signal?.aborted) setRefreshError('');
+      return;
+    }
     const body = await response.json();
     if (!response.ok) throw new Error(body.error || 'Could not load Client Lab.');
+    if (signal?.aborted || sequence !== requestSequence.current) return;
+    setRefreshError('');
+    const updatedTag = response.headers.get('etag');
+    if (updatedTag) tags.current.set(key, updatedTag);
     setLabs(body.labs);
     setSubmissions(body.submissions);
     setRevisions(body.revisions || []);
-    const next = id ? (body.labs as LabRecord[]).find((l) => l.id === id) : null;
+    const next = id ? body.selected || (body.labs as LabRecord[]).find((l) => l.id === id) : null;
+    if (
+      background &&
+      (current.current.selected?.id !== id ||
+        current.current.dirty ||
+        current.current.review ||
+        current.current.createOpen ||
+        current.current.busy)
+    ) {
+      tags.current.delete(key);
+      if (id && (!next || next.version !== current.current.selected?.version))
+        setRemoteChanged(true);
+      return;
+    }
+    setRemoteChanged(false);
     setSelected(next || null);
     if (next) {
       setDraft(next.draft);
@@ -87,9 +128,18 @@ export function ClientLab({
   }
   useEffect(() => {
     load()
-      .catch((e) => setError(e.message))
+      .catch((e) => setRefreshError(e.message))
       .finally(() => setLoading(false));
   }, []); // initial cloud fetch; actions explicitly refresh
+  useSharedRefresh(!loading, async (signal) => {
+    if (current.current.busy) return;
+    try {
+      await load(current.current.selected?.id, current.current.archived, true, signal);
+    } catch (e) {
+      if (!signal.aborted)
+        setRefreshError(e instanceof Error ? e.message : 'Could not refresh shared Lab data.');
+    }
+  });
   async function act(payload: Record<string, unknown>, success: string) {
     setBusy(true);
     setError('');
@@ -103,6 +153,7 @@ export function ClientLab({
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || 'The action could not be saved.');
       await load(payload.action === 'archive' ? undefined : body.id);
+      announceSharedChange();
       setNotice(success);
       return true;
     } catch (e) {
@@ -194,10 +245,40 @@ export function ClientLab({
           </button>
         </div>
       )}
+      {refreshError && (
+        <div className="lab-alert" role="status">
+          Shared Lab updates are delayed. {refreshError} Existing drafts are kept while the
+          connection recovers.
+        </div>
+      )}
       {notice && (
         <div className="lab-notice" role="status">
           <Check size={17} />
           {notice}
+        </div>
+      )}
+      {remoteChanged && (
+        <div className="lab-alert" role="status">
+          Another administrator updated this design. Your draft or review has been kept. Reload the
+          saved version before saving a change.
+          <button
+            type="button"
+            className="lab-text-button"
+            disabled={busy || !!review}
+            onClick={async () => {
+              if (!mayLeave()) return;
+              setBusy(true);
+              try {
+                await load(selected?.id);
+              } catch (e) {
+                setError(e instanceof Error ? e.message : 'Could not reload.');
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            Reload saved version
+          </button>
         </div>
       )}
       {loading ? (

@@ -52,8 +52,7 @@ export async function POST(request: NextRequest) {
     if (!merged.ok)
       return reply(
         {
-          error:
-            'Some local records conflict with the shared workspace. Nothing was merged; the local data remains on this device.',
+          error: `The backup has conflicts in ${merged.conflicts.join(', ')}. Nothing was merged or replaced. Keep the backup and resolve these records before trying again.`,
         },
         409,
       );
@@ -70,7 +69,8 @@ export async function POST(request: NextRequest) {
       try {
         await reconcileReceipts(await createReceiptClient());
       } catch {
-        receiptWarning = 'Records synced. Client receipts need synchronisation; retry receipt sync before sharing.';
+        receiptWarning =
+          'Records synced. Client receipts need synchronisation; retry receipt sync before sharing.';
       }
       return reply({ version, merged: true, receiptWarning });
     }

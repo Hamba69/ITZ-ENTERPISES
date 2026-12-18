@@ -63,6 +63,7 @@ import { ClientLinkDialog, emptyLinks, linkAction, type LinkState } from './clie
 import { DocumentEditor } from './document-editor';
 import { CompanyForm, RecordModal, type RecordForm } from './record-forms';
 import { ClientLab } from './client-lab';
+import { announceSharedChange, useSharedRefresh } from '@/lib/shared-refresh';
 
 type Page =
   | 'Overview'
@@ -117,15 +118,27 @@ export function Studio() {
   const [clientLinks, setClientLinks] = useState<LinkState>(emptyLinks);
   const [clientLinkDocument, setClientLinkDocument] = useState<Invoice | null>(null);
   const [linkBusy, setLinkBusy] = useState(false);
-  async function refreshClientLinks() {
-    const res = await fetch('/api/client-links', { cache: 'no-store' });
+  const linksTag = useRef('');
+  const linksRequest = useRef(0);
+  async function refreshClientLinks(signal?: AbortSignal) {
+    const sequence = ++linksRequest.current;
+    const res = await fetch('/api/client-links', {
+      cache: 'no-store',
+      signal,
+      headers: linksTag.current ? { 'If-None-Match': linksTag.current } : {},
+    });
+    if (res.status === 304) return;
     const body = await res.json();
     if (!res.ok) throw new Error(body.error);
+    if (signal?.aborted || sequence !== linksRequest.current) return;
+    linksTag.current = res.headers.get('etag') || '';
     setClientLinks(body);
   }
   useEffect(() => {
     if (!cloudLoaded) {
+      linksRequest.current++;
       setClientLinks(emptyLinks);
+      linksTag.current = '';
       setClientLinkDocument(null);
       return;
     }
@@ -158,6 +171,16 @@ export function Studio() {
     }
   }
   const [version, setVersion] = useState(0);
+  const versionRef = useRef(0);
+  const draftVersion = useRef<number | null>(null);
+  const readEpoch = useRef(0);
+  const [pendingRemote, setPendingRemote] = useState<{ data: Workspace; version: number } | null>(
+    null,
+  );
+  const [lastSynced, setLastSynced] = useState<string | null>(null);
+  const [syncError, setSyncError] = useState('');
+  const [companyDirty, setCompanyDirtyState] = useState(false);
+  const [offline, setOffline] = useState(false);
   const [user, setUser] = useState('');
   const [role, setRole] = useState<'business_admin' | 'technical_admin' | null>(null);
   const [page, setPage] = useState<Page>('Overview');
@@ -165,9 +188,9 @@ export function Studio() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
   const [currency, setCurrency] = useState<Currency>('UGX');
-  const [editor, setEditor] = useState<Invoice | null>(null);
+  const [editor, setEditorState] = useState<Invoice | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [recordForm, setRecordForm] = useState<RecordForm | null>(null);
+  const [recordForm, setRecordFormState] = useState<RecordForm | null>(null);
   const [authOpen, setAuthOpen] = useState(true);
   const [authMode, setAuthMode] = useState<'signin' | 'reset' | 'update'>('signin');
   const [authError, setAuthError] = useState('');
@@ -175,14 +198,103 @@ export function Studio() {
   const [notice, setNotice] = useState<{ text: string; error?: boolean } | null>(null);
   const [mobile, setMobile] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [payment, setPayment] = useState(false);
+  const [payment, setPaymentState] = useState(false);
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false);
   const importRef = useRef<HTMLInputElement>(null);
+  const importMode = useRef<'merge' | 'replace'>('merge');
   const [help, setHelp] = useState(false);
   const recoveryFlow = useRef(false);
   const selectedDoc = w.documents.find((d) => d.id === selected);
+  const protectEdits = !!editor || !!recordForm || payment || companyDirty;
+  const protectedRef = useRef(protectEdits);
+  protectedRef.current = protectEdits;
+  function captureDraftVersion() {
+    if (!protectedRef.current || draftVersion.current === null)
+      draftVersion.current = versionRef.current;
+    protectedRef.current = true;
+  }
+  function setEditor(value: Invoice | null) {
+    if (value) captureDraftVersion();
+    setEditorState(value);
+  }
+  function setRecordForm(value: RecordForm | null) {
+    if (value) captureDraftVersion();
+    setRecordFormState(value);
+  }
+  function setPayment(value: boolean) {
+    if (value) captureDraftVersion();
+    setPaymentState(value);
+  }
+  function setCompanyDirty(value: boolean) {
+    if (value) captureDraftVersion();
+    setCompanyDirtyState(value);
+  }
   const notify = (text: string, error = false) => setNotice({ text, error });
+  useEffect(() => {
+    const update = () => setOffline(!navigator.onLine);
+    update();
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
+  }, []);
+  function applySnapshot(snapshot: { data: Workspace; version: number }) {
+    versionRef.current = snapshot.version;
+    setW(snapshot.data);
+    setVersion(snapshot.version);
+    setPendingRemote(null);
+  }
+  useEffect(() => {
+    if (!protectEdits && !saving) {
+      draftVersion.current = null;
+      if (pendingRemote) applySnapshot(pendingRemote);
+    }
+  }, [protectEdits, saving, pendingRemote]);
+  useSharedRefresh(cloudLoaded && !authOpen, async (signal) => {
+    if (savingRef.current) return;
+    const epoch = readEpoch.current;
+    try {
+      const response = await fetch('/api/workspace', {
+        cache: 'no-store',
+        signal,
+        headers: { 'If-None-Match': `"workspace-${versionRef.current}"` },
+      });
+      if (signal.aborted || epoch !== readEpoch.current) return;
+      if (response.status === 304) {
+        setLastSynced(new Date().toISOString());
+        setSyncError('');
+      } else {
+        const body = await response.json();
+        if (signal.aborted || epoch !== readEpoch.current) return;
+        if (response.status === 401 || response.status === 403) {
+          setCloudLoaded(false);
+          promptAdminSignIn(body.error);
+          return;
+        }
+        if (!response.ok) throw new Error(body.error || 'Could not check for shared updates.');
+        if (!Number.isSafeInteger(body.version) || body.version < 0)
+          throw new Error('The shared workspace response is invalid.');
+        const data = body.data ? workspaceSchema.parse(body.data) : emptyWorkspace();
+        setLastSynced(new Date().toISOString());
+        setSyncError('');
+        if (
+          body.version !== versionRef.current &&
+          !(body.version > 0 && body.version < versionRef.current)
+        ) {
+          const snapshot = { data, version: body.version };
+          if (protectedRef.current) setPendingRemote(snapshot);
+          else applySnapshot(snapshot);
+        }
+      }
+      await refreshClientLinks(signal);
+    } catch (e) {
+      if (!signal.aborted)
+        setSyncError(e instanceof Error ? e.message : 'Could not refresh shared data.');
+    }
+  });
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.has('recovery')) {
@@ -212,6 +324,14 @@ export function Studio() {
         setCloudLoaded(false);
         setW(emptyWorkspace());
         setVersion(0);
+        versionRef.current = 0;
+        readEpoch.current++;
+        setPendingRemote(null);
+        draftVersion.current = null;
+        setPayment(false);
+        setLastSynced(null);
+        setSyncError('');
+        setCompanyDirty(false);
         setEditor(null);
         setSelected(null);
         setRecordForm(null);
@@ -269,6 +389,12 @@ export function Studio() {
   const go = (p: Page) => {
     if (editor && !window.confirm('Leave the editor and discard unsaved changes?')) return;
     if (
+      p !== page &&
+      companyDirty &&
+      !window.confirm('Leave settings and discard unsaved business details?')
+    )
+      return;
+    if (
       page === 'Client Lab' &&
       p !== page &&
       labDirty &&
@@ -276,6 +402,7 @@ export function Studio() {
     )
       return;
     setEditor(null);
+    if (p !== page) setCompanyDirty(false);
     setPage(p);
     setQuery('');
     setFilter('all');
@@ -294,21 +421,31 @@ export function Studio() {
       return false;
     }
     savingRef.current = true;
+    readEpoch.current++;
     setSaving(true);
     try {
       if (cloudLoaded) {
         const res = await fetch('/api/workspace', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data: parsed.data, version }),
+          body: JSON.stringify({
+            data: parsed.data,
+            version: draftVersion.current ?? versionRef.current,
+          }),
         });
         const body = await res.json();
         if (!res.ok) throw new Error(body.error);
         setVersion(body.version);
+        versionRef.current = body.version;
+        if (draftVersion.current !== null) draftVersion.current = body.version;
         receiptWarning = body.receiptWarning;
         void refreshClientLinks().catch(() => {});
       }
       setW(parsed.data);
+      setPendingRemote(null);
+      setLastSynced(new Date().toISOString());
+      setSyncError('');
+      announceSharedChange();
       notify(receiptWarning || 'Saved to the shared cloud workspace.', !!receiptWarning);
       return true;
     } catch (e) {
@@ -325,6 +462,7 @@ export function Studio() {
     setAuthOpen(true);
   }
   async function openCloud() {
+    readEpoch.current++;
     try {
       const res = await fetch('/api/workspace', { cache: 'no-store' });
       const body = await res.json();
@@ -336,6 +474,10 @@ export function Studio() {
       if (!res.ok) throw new Error(body.error || 'Could not load the cloud workspace.');
       setW(body.data ? workspaceSchema.parse(body.data) : emptyWorkspace());
       setVersion(body.version);
+      versionRef.current = body.version;
+      setPendingRemote(null);
+      setLastSynced(new Date().toISOString());
+      setSyncError('');
       setCloudLoaded(true);
       setAuthOpen(false);
       setAuthError('');
@@ -366,12 +508,43 @@ export function Studio() {
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || 'Could not import legacy records.');
       await openCloud();
+      announceSharedChange();
       notify(
         body.receiptWarning || 'Legacy records imported. The original device backup is preserved.',
         !!body.receiptWarning,
       );
     } catch (e) {
       notify(e instanceof Error ? e.message : 'Could not import legacy records.', true);
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
+    }
+  }
+  async function mergeBackup(data: Workspace) {
+    if (savingRef.current) return;
+    savingRef.current = true;
+    setSaving(true);
+    readEpoch.current++;
+    try {
+      const response = await fetch('/api/workspace/merge', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data }),
+      });
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error || 'Could not merge this backup.');
+      await openCloud();
+      announceSharedChange();
+      notify(
+        body.receiptWarning ||
+          'Backup merged into the shared workspace. Existing records were preserved.',
+        !!body.receiptWarning,
+      );
+    } catch (e) {
+      notify(
+        e instanceof Error ? e.message : 'Could not merge the backup. Nothing was replaced.',
+        true,
+      );
     } finally {
       savingRef.current = false;
       setSaving(false);
@@ -713,7 +886,15 @@ export function Studio() {
           <div className="topbar-right">
             <span className="storage-state">
               <span />
-              {saving ? 'Saving?' : cloudLoaded ? 'Cloud connected' : 'Cloud unavailable'}
+              {saving
+                ? 'Saving…'
+                : offline
+                  ? 'Offline'
+                  : syncError
+                    ? 'Updates delayed'
+                    : cloudLoaded
+                      ? 'Cloud connected'
+                      : 'Cloud unavailable'}
             </span>
             {role && (
               <div className="admin-account">
@@ -737,6 +918,22 @@ export function Studio() {
             </div>
           </div>
         </header>
+        {cloudLoaded && (offline || syncError || pendingRemote) && (
+          <div className="shared-sync-banner" role="status">
+            <p>
+              {offline
+                ? 'Offline. Showing the last loaded shared records. Reconnect to receive updates and save.'
+                : pendingRemote
+                  ? 'New shared records are available. Your open form is preserved; close it to load the latest data before saving.'
+                  : `Shared updates are delayed. ${syncError}`}
+            </p>
+            {!offline && !protectEdits && (
+              <button className="button" onClick={openCloud}>
+                Refresh now
+              </button>
+            )}
+          </div>
+        )}
         {editor ? (
           <DocumentEditor
             initial={editor}
@@ -746,7 +943,9 @@ export function Studio() {
           />
         ) : (
           <main className="main-content">
-            {page === 'Client Lab' && <ClientLab clients={w.clients} onDirtyChange={setLabDirty} />}
+            {page === 'Client Lab' && cloudLoaded && !authOpen && (
+              <ClientLab clients={w.clients} onDirtyChange={setLabDirty} />
+            )}
             {page === 'Overview' && (
               <>
                 <SectionTitle
@@ -1527,6 +1726,7 @@ export function Studio() {
                     key={version}
                     company={w.company}
                     onSave={(company) => commit({ ...w, company })}
+                    onDirtyChange={setCompanyDirty}
                   />
                   <div className="settings-side">
                     <section className="panel">
@@ -1537,10 +1737,31 @@ export function Studio() {
                         workspace on every device.
                       </p>
                       <p className="small-text muted">
-                        An internet connection is required. Saves are confirmed by the database;
-                        conflicting edits must be reloaded before saving.
+                        Saved changes refresh automatically on all online devices. Realtime updates
+                        are backed by checks every three seconds and on reconnect. Open forms are
+                        preserved when someone else saves.
                       </p>
-                      <button className="button" onClick={openCloud} disabled={saving}>
+                      {lastSynced && (
+                        <p className="small-text muted">
+                          Last checked {new Date(lastSynced).toLocaleTimeString('en-GB')} ·
+                          Workspace revision {version}
+                        </p>
+                      )}
+                      <button
+                        className="button"
+                        onClick={() => {
+                          if (
+                            companyDirty &&
+                            !window.confirm(
+                              'Discard unsaved business settings and reload shared records?',
+                            )
+                          )
+                            return;
+                          setCompanyDirty(false);
+                          void openCloud();
+                        }}
+                        disabled={saving}
+                      >
                         Refresh cloud workspace
                       </button>
                     </section>
@@ -1548,8 +1769,10 @@ export function Studio() {
                       <Download size={25} className="blue-icon" />
                       <h2>Backups & portability</h2>
                       <p className="muted">
-                        Export all business data as JSON. Restore a validated backup when you need
-                        it.
+                        Merge older device or JSON records into this shared workspace without
+                        replacing current records. Conflicting versions stop the merge for review.
+                        Document links, galleries and Client Lab data stay in their own shared
+                        database tables.
                       </p>
                       <div className="stack-actions">
                         <button
@@ -1571,7 +1794,25 @@ export function Studio() {
                           <Download size={16} />
                           Export workspace backup
                         </button>
-                        <button className="button" onClick={() => importRef.current?.click()}>
+                        <button
+                          className="button"
+                          disabled={saving}
+                          onClick={() => {
+                            importMode.current = 'merge';
+                            importRef.current?.click();
+                          }}
+                        >
+                          <Upload size={16} />
+                          Merge JSON backup
+                        </button>
+                        <button
+                          className="button"
+                          disabled={saving}
+                          onClick={() => {
+                            importMode.current = 'replace';
+                            importRef.current?.click();
+                          }}
+                        >
                           <Upload size={16} />
                           Restore JSON backup
                         </button>
@@ -1627,6 +1868,10 @@ export function Studio() {
                           }
                           try {
                             const next = workspaceSchema.parse(JSON.parse(await file.text()));
+                            if (importMode.current === 'merge') {
+                              await mergeBackup(next);
+                              return;
+                            }
                             if (
                               window.confirm(
                                 `Replace this shared cloud workspace with ${next.documents.length} documents, ${next.clients.length} clients and ${next.expenses.length} expenses? Export your current backup first.`,

@@ -361,8 +361,9 @@ test('legacy device records are imported only on explicit request', async ({ pag
   await page.getByRole('button', { name: 'Import legacy device records' }).click();
   await expect.poll(() => merges).toBe(1);
   expect(storedWorkspace!.documents[0].number).toBe(demoWorkspace().documents[0].number);
+  const readsBeforeReload = workspaceReads;
   await page.reload();
-  await expect.poll(() => workspaceReads).toBe(3);
+  await expect.poll(() => workspaceReads).toBeGreaterThan(readsBeforeReload);
   await expect.poll(() => merges).toBe(1);
   await page.getByRole('button', { name: 'Invoices', exact: true }).click();
   await expect(page.locator('table')).toContainText(storedWorkspace!.documents[0].number);
@@ -375,13 +376,13 @@ test('cloud conflict prevents a stale tab from overwriting another tab', async (
   await page.goto('/');
   const second = await context.newPage();
   await second.goto('/');
+  await second.getByRole('button', { name: 'Clients', exact: true }).click();
+  await second.getByRole('button', { name: 'Add client', exact: true }).click();
+  await second.getByLabel('Client / business name').fill('Stale tab client');
   await page.getByRole('button', { name: 'Clients', exact: true }).click();
   await page.getByRole('button', { name: 'Add client', exact: true }).click();
   await page.getByLabel('Client / business name').fill('First tab client');
   await page.getByRole('button', { name: 'Save client', exact: true }).click();
-  await second.getByRole('button', { name: 'Clients', exact: true }).click();
-  await second.getByRole('button', { name: 'Add client', exact: true }).click();
-  await second.getByLabel('Client / business name').fill('Stale tab client');
   await second.getByRole('button', { name: 'Save client', exact: true }).click();
   await expect(second.locator('dialog .error')).toContainText('Could not save');
   await expect(second.getByLabel('Client / business name')).toHaveValue('Stale tab client');

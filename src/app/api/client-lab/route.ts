@@ -5,6 +5,8 @@ import { authorizeAdmin } from '@/lib/auth/admin';
 import { labDesignSchema } from '@/lib/client-lab';
 import { hashToken } from '@/lib/client-link-server';
 import { readClientRequest, reply } from '@/lib/client-request';
+import { readAll } from '@/lib/read-all';
+import { conditionalReply } from '@/lib/conditional-response';
 export const dynamic = 'force-dynamic';
 const columns =
   'id,recipient_name,draft,published,version,revision,raw_token,expires_at,revoked_at,archived_at,internal_notes,created_at,updated_at';
@@ -13,13 +15,19 @@ export async function GET(request: NextRequest) {
   if (!access.ok) return reply({ error: access.message }, access.status);
   const id = request.nextUrl.searchParams.get('id');
   if (id && !z.uuid().safeParse(id).success) return reply({ error: 'Invalid design.' }, 400);
-  let query = access.client
-    .from('itz_lab_designs')
-    .select(columns)
-    .order('updated_at', { ascending: false })
-    .limit(200);
-  if (request.nextUrl.searchParams.get('archived') !== '1') query = query.is('archived_at', null);
-  const labs = await query;
+  const labs = await readAll((from, to) => {
+    let query = access.client
+      .from('itz_lab_designs')
+      .select(columns)
+      .order('updated_at', { ascending: false })
+      .order('id')
+      .range(from, to);
+    if (request.nextUrl.searchParams.get('archived') !== '1') query = query.is('archived_at', null);
+    return query;
+  });
+  const selected = id
+    ? await access.client.from('itz_lab_designs').select(columns).eq('id', id).maybeSingle()
+    : { data: null, error: null };
   const submissions = id
     ? await access.client
         .from('itz_lab_submissions')
@@ -38,7 +46,7 @@ export async function GET(request: NextRequest) {
         .order('revision', { ascending: false })
         .limit(1000)
     : { data: [], error: null };
-  if (labs.error || submissions.error || revisions.error)
+  if (labs.error || selected.error || submissions.error || revisions.error)
     return reply(
       {
         error:
@@ -46,7 +54,12 @@ export async function GET(request: NextRequest) {
       },
       503,
     );
-  return reply({ labs: labs.data, submissions: submissions.data, revisions: revisions.data });
+  return conditionalReply(request, {
+    labs: labs.data,
+    selected: selected.data,
+    submissions: submissions.data,
+    revisions: revisions.data,
+  });
 }
 const target = { id: z.uuid(), version: z.number().int().positive() };
 const input = z.discriminatedUnion('action', [

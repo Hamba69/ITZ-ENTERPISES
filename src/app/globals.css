@@ -12,6 +12,9 @@
   --radius: 12px;
   --shadow: 0 3px 18px #14294105;
 }
+.shared-sync-banner { display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:#fff4e6;border-block:1px solid #e6c89e;color:#754513;font-size:13px;line-height:1.6; }
+.shared-sync-banner p { margin:0; }
+@media(max-width:600px){.shared-sync-banner{padding:12px 16px;flex-wrap:wrap;}}
 * {
   box-sizing: border-box;
 }
