@@ -32,6 +32,7 @@ import {
   Palette,
   Upload,
   Pencil,
+  FlaskConical,
 } from 'lucide-react';
 import {
   addDays,
@@ -61,6 +62,7 @@ import { DocumentView } from './document-view';
 import { ClientLinkDialog, emptyLinks, linkAction, type LinkState } from './client-link-manager';
 import { DocumentEditor } from './document-editor';
 import { CompanyForm, RecordModal, type RecordForm } from './record-forms';
+import { ClientLab } from './client-lab';
 
 type Page =
   | 'Overview'
@@ -71,6 +73,7 @@ type Page =
   | 'Expenses'
   | 'Reports'
   | 'Templates'
+  | 'Client Lab'
   | 'Settings'
   | 'Infrastructure';
 const navigation = [
@@ -82,6 +85,7 @@ const navigation = [
   { label: 'Expenses', icon: Wallet },
   { label: 'Reports', icon: BarChart3 },
   { label: 'Templates', icon: Palette },
+  { label: 'Client Lab', icon: FlaskConical },
 ] as const;
 const localKey = 'itz-studio-local-v1';
 const auditFieldLabels: Record<string, string> = {
@@ -157,6 +161,7 @@ export function Studio() {
   const [user, setUser] = useState('');
   const [role, setRole] = useState<'business_admin' | 'technical_admin' | null>(null);
   const [page, setPage] = useState<Page>('Overview');
+  const [labDirty, setLabDirty] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
   const [currency, setCurrency] = useState<Currency>('UGX');
@@ -263,6 +268,13 @@ export function Studio() {
   }, [editor]);
   const go = (p: Page) => {
     if (editor && !window.confirm('Leave the editor and discard unsaved changes?')) return;
+    if (
+      page === 'Client Lab' &&
+      p !== page &&
+      labDirty &&
+      !window.confirm('Leave Client Lab and discard unsaved design changes?')
+    )
+      return;
     setEditor(null);
     setPage(p);
     setQuery('');
@@ -734,6 +746,7 @@ export function Studio() {
           />
         ) : (
           <main className="main-content">
+            {page === 'Client Lab' && <ClientLab clients={w.clients} onDirtyChange={setLabDirty} />}
             {page === 'Overview' && (
               <>
                 <SectionTitle
@@ -2115,6 +2128,13 @@ export function Studio() {
             <p>
               All records save to one shared Supabase workspace. Sign in on any device to access the
               same records. Export JSON backups or import legacy device records in Settings.
+            </p>
+            <h3>6. Explore designs with clients</h3>
+            <p>
+              In Client Lab, prepare a window, door, gate or framed-panel concept. Choose what the
+              client can change, save the draft, publish a revision and create a private link.
+              Review their options and notes before confirming dimensions, price or fabrication. Lab
+              history needs a separate database backup. Revoke or archive links when finished.
             </p>
             <h3>Document integrity</h3>
             <p>

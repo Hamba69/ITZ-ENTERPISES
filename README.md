@@ -155,9 +155,32 @@ For browser fixtures, Playwright starts the local production server with runtime
 
 Hosted acceptance still required: apply all six migrations, then use both admin accounts to verify shared access and an unauthorised account to verify isolation, receipt correction/backfill, cross-device comments/unread badges, upload limits, image resizing/video posters, attach a gallery to two documents, and remove it again. Check anonymous direct Storage/table access, signing without a hash and with another link's hash, and media fetches after revocation, expiry, regeneration, voiding and document deletion. Verify video range requests, especially MOV playback in each supported browser. Run Supabase Security Advisors after setup. No hosted persistence, Storage access or email delivery is claimed by the local test results.
 
+## Client Lab
+
+Open **Client Lab** in the workspace navigation. It is a shared cloud design workspace for the configured administrators, separate from invoices and quotations. The supplied `Sliding window 5x4 ft.html` is retained unchanged as a reference. Lab pages render structured specifications through app-owned SVG, without executing imported HTML, scripts or third-party embeds.
+
+**Database setup:** apply `supabase/migrations/20261218102209_itz_client_lab.sql` after the existing six migrations. It adds `itz_lab_designs`, `itz_lab_revisions` and `itz_lab_submissions`, private validation helpers and narrowly scoped RPCs. Do not replace the existing workspace or rerun the original setup bundle on an established database. Local PGlite verification is separate from applying and verifying the hosted migration. A missing Lab migration produces a setup error; there is no local persistence fallback.
+
+1. **Prepare:** choose a sliding/casement window, hinged door, double/sliding gate or custom framed panel. Name its intended recipient; this name is fixed for the life of the space. Configure overall dimensions in millimetres, depth, panels, material, finish, glass, infill, grille and mesh. Set client-editable fields and width/height limits. Keep internal notes separate from the public brief.
+2. **Publish:** save the working draft, then publish a revision. Every publication is preserved in history. Saving a draft alone does not update the client view. A previous revision can be loaded into a draft and published again.
+3. **Share:** create a private link valid for 7, 30 or 90 days. Replacing it invalidates the old URL; revoking or archiving blocks future reads and submissions. These are bearer links, without client login or verified identity: anyone holding a URL can use it. Raw tokens remain owner-readable for link recovery; their hashes are also bearer credentials. Hosting logs must redact `/lab/*` and `/api/client-lab/*` paths.
+4. **Explore:** clients see front/angled schematic views, dimension guides and illustrative opening movement. They can adjust permitted specifications, compare changes, name an option and send notes/addition requests. Unsent changes stay in the tab. Network retries reuse an idempotency key; a newer baseline requires explicit comparison and rebase. Submissions return a reference and receipt time. The design page can be printed.
+5. **Review:** inspect each option against its exact original baseline, record private notes, mark it reviewed/shortlisted, or load it into the working draft. Save and publish deliberately to share the next revision. Refresh submissions to collect responses; there is no notification or message delivery service.
+
+Drawings are **concept schematics**, including opening movement. They are not CAD, cutting lists, structural/security certification, prices or fabrication approval. The workshop must check actual openings, profiles, tracks, hinges, clearances, fixings and safety. A submission does not place an order or modify financial documents. Custom panels use the framed-panel model; other geometry can be described in notes for workshop review.
+
+Limits: 200 active spaces per shared owner, 1,000 publications and 500 submissions per space, with at least 15 seconds between new submissions on one link. These bound storage and basic abuse; they are not per-person rate limits. Supported ranges are width 200–12,000 mm, height 200–6,000 mm, depth 20–500 mm and 1–6 panels. Staff can narrow client width/height limits. Template geometry remains conceptual, so technically incompatible combinations require workshop review. Database RPCs independently validate specifications, permitted fields and limits. Direct table writes are denied; RLS protects owner reads. Public output excludes internal notes, other submissions and owner/token information.
+
+**Retention:** Lab data is outside workspace JSON backups and is not tied to the lifecycle of a client record or invoice. Deleting/reassigning a client or restoring the financial workspace does not withdraw a Lab link. Revoke/archive its design space explicitly. Archiving retains design, revision and submission records. Back up these three database tables separately. The recipient cannot be reassigned; create another space for another client.
+
+**Verification:** `tests/client-lab.test.ts` runs actual migrations and tests shared ownership, isolation, publication, permitted changes, immutable snapshots, idempotency and link lifecycle. `tests/e2e/client-lab.spec.ts` uses mocked HTTP responses for the admin workflow and local-only `/lab/fixture` for the client experience, including mobile, retry and revision conflicts. The fixture uses `ITZ_CLIENT_FIXTURES` and is forbidden on Vercel or `ITZ_DEPLOYMENT=production`; never enable fixtures on a public host. Browser mocks are not hosted-persistence evidence. Hosted acceptance must verify both administrators, another account's denial, anonymous table denial, real cross-device submissions, conflicts, expiry/revocation/replacement and security advisors.
+
 ## Source guide
 
 - `src/components/studio.tsx`: workspace navigation, records, reports and persistence.
+- `src/components/client-lab.tsx`: admin design preparation, sharing, revision history and review.
+- `src/components/lab-client.tsx`, `lab-design.tsx`: client exploration, safe SVG preview and comparison.
+- `src/lib/client-lab.ts`: Lab specifications, starters, validation and change summaries.
 - `src/components/document-editor.tsx`: document composition and measurement editor.
 - `src/components/document-view.tsx`: invoice/quotation screen and print templates.
 - `src/components/record-forms.tsx`: client, catalogue, expense and company forms.
