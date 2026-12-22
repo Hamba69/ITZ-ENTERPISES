@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
 import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { SiteHeader, SiteFooter } from '@/components/public-site';
 import snapshot from '@/data/reviewer-snapshot.json';
 import {
@@ -17,7 +18,10 @@ export const metadata: Metadata = {
     'An introduction to ITZ Metal Works: completed fabrication projects, design capability and a connected business workflow.',
   robots: { index: false, follow: false },
 };
+
 export default function ReviewerPage() {
+  const maxCompletedAmount = Math.max(...completedJobFigures.map((j) => j.amount));
+
   return (
     <div className="public-site">
       <SiteHeader reviewer />
@@ -36,6 +40,7 @@ export default function ReviewerPage() {
           <div className="site-actions">
             <a className="site-button" href="#evidence">
               Explore the evidence
+              <ArrowUpRight size={17} />
             </a>
             <a
               className="site-button secondary"
@@ -44,7 +49,13 @@ export default function ReviewerPage() {
               Arrange a conversation
             </a>
           </div>
+          <div className="site-review-meta-row">
+            <span>ISSUER: I.T.Z METAL WORKS LTD</span>
+            <span>BASE: BWAISE, KAMPALA, UGANDA</span>
+            <span>SNAPSHOT: {snapshot.asOf}</span>
+          </div>
         </section>
+
         <section aria-label="Business facts and figures" className="site-metrics">
           {[
             [
@@ -67,17 +78,21 @@ export default function ReviewerPage() {
             </div>
           ))}
         </section>
+
         <p className="site-archive-note">
           As of {ownerReviewConfirmation.asOf}, the owner confirms a minimum completed-work value
           of UGX 100 million and that at least 85% of workspace jobs are complete. Payment status
           varies. These are owner-confirmed figures, not totals calculated from the register below;
           recorded invoice payments and document values overlap and are not added together.
         </p>
+
         <section className="site-section" aria-labelledby="financial-records-heading">
           <div className="site-heading">
             <div>
               <p className="site-kicker">Figures you can trace</p>
-              <h2 id="financial-records-heading">The financial record.</h2>
+              <h2 id="financial-records-heading">
+                The financial <em>record.</em>
+              </h2>
             </div>
             <p>
               {snapshot.figures.invoices} invoices and {snapshot.figures.quotations} quotations in
@@ -150,27 +165,32 @@ export default function ReviewerPage() {
           </p>
           <a className="site-button secondary" href="#documents">
             Inspect all supporting documents
+            <ArrowUpRight size={16} />
           </a>
         </section>
+
         <section className="site-section site-split">
           <div>
             <p className="site-kicker">Business at a glance</p>
             <h2>
               Made to order.
               <br />
-              Built around a brief.
+              Built around <em>a brief.</em>
             </h2>
             <p className="site-section-intro">
               The supplied archive spans gates, doors, windows, railings, canopies and custom
               furniture. Quotations connect these ideas to materials, labour and transport.
             </p>
-            <Image
-              className="site-process-photo"
-              src="/site/building-metalwork.webp"
-              width={700}
-              height={500}
-              alt="Building facade during construction with fitted windows and metalwork"
-            />
+            <div className="site-process-photo-wrap">
+              <Image
+                className="site-process-photo"
+                src="/site/building-metalwork.webp"
+                width={700}
+                height={500}
+                alt="Building facade during construction with fitted windows and metalwork"
+              />
+              <span className="site-photo-stamp">SITE INSTALLATION / ARCHIVE</span>
+            </div>
           </div>
           <div className="site-evidence-stack">
             <article className="site-evidence">
@@ -200,17 +220,48 @@ export default function ReviewerPage() {
             </article>
           </div>
         </section>
+
         <section className="site-section" id="evidence">
           <div className="site-heading">
             <div>
               <p className="site-kicker">Completed commissions</p>
-              <h2>From brief to built.</h2>
+              <h2>
+                From brief to <em>built.</em>
+              </h2>
             </div>
             <p>
               Five examples confirmed as completed and paid by the business owner, organised from
               the supplied commercial records. They are a subset of the wider completed work.
             </p>
           </div>
+
+          <div
+            className="site-scale-chart"
+            role="region"
+            aria-label="Relative scale of the five documented completed-job examples"
+          >
+            <div className="site-scale-chart-head">
+              <h3>Relative scale of documented examples</h3>
+              <span>Combined five-job total: {reviewerCash(confirmedJobValue)}</span>
+            </div>
+            <div className="site-scale-bars">
+              {[...completedJobFigures]
+                .sort((a, b) => b.amount - a.amount)
+                .map((job) => (
+                  <div className="site-scale-row" key={job.id}>
+                    <span className="site-scale-row-label">{job.title}</span>
+                    <div className="site-scale-track" aria-hidden="true">
+                      <div
+                        className="site-scale-fill"
+                        style={{ width: `${Math.max(6, (job.amount / maxCompletedAmount) * 100)}%` }}
+                      />
+                    </div>
+                    <span className="site-scale-value">{reviewerCash(job.amount)}</span>
+                  </div>
+                ))}
+            </div>
+          </div>
+
           <div className="site-evidence-grid">
             {[
               [
@@ -251,14 +302,16 @@ export default function ReviewerPage() {
             ))}
           </div>
         </section>
+
         <ReviewerRegister />
+
         <section className="site-section site-split">
           <div>
             <p className="site-kicker">A system around the workshop</p>
             <h2>
               One journey.
               <br />
-              Three useful spaces.
+              Three useful <em>spaces.</em>
             </h2>
             <p className="site-section-intro">
               The MVP connects the public introduction, private project communication and internal
@@ -290,39 +343,43 @@ export default function ReviewerPage() {
             ))}
           </div>
         </section>
+
         <section className="site-section site-split">
           <div>
             <p className="site-kicker">Design capability</p>
             <h2>
               Make the idea
               <br />
-              visible.
+              <em>visible.</em>
             </h2>
             <p className="site-section-intro">
               Dimensioned design packs translate a conversation into something a client can review.
             </p>
           </div>
           <div>
-            <Image
-              src="/site/wash-table-study.webp"
-              width={842}
-              height={595}
-              alt="Three design views of a wash table"
-              style={{ width: '100%', height: 'auto' }}
-            />
+            <div className="site-process-photo-wrap" style={{ marginTop: 0 }}>
+              <Image
+                src="/site/wash-table-study.webp"
+                width={842}
+                height={595}
+                alt="Three design views of a wash table"
+                style={{ width: '100%', height: 'auto' }}
+              />
+            </div>
             <p className="site-archive-note">
               Wash-table design study: steel frame, timber top and stainless steel sink. The pack
               includes elevations, a cutting list, finish options and an approval form.
             </p>
           </div>
         </section>
+
         <section className="site-contact site-review-contact">
-          <div>
+          <div className="site-contact-info">
             <p className="site-kicker">Continue the conversation</p>
             <h2>
               Meet the business.
               <br />
-              Review the detail.
+              Review the <em>detail.</em>
             </h2>
             <p>
               Discuss the workshop, explore the completed work and see the business studio with the
@@ -343,7 +400,7 @@ export default function ReviewerPage() {
           <div className="site-review-disclosure">
             <h3>About this overview</h3>
             <p>
-              This overview brings together the supplied business archive and the owner's
+              This overview brings together the supplied business archive and the owner&apos;s
               confirmation of completed, paid work. Client records and original documents are kept
               in the authorised business studio.
             </p>

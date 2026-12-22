@@ -1,12 +1,14 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import {
+  AlertCircle,
   ArrowUpRight,
   BarChart3,
   BookOpen,
   Check,
   ChevronRight,
   CircleHelp,
+  Clock,
   Cloud,
   Copy,
   Download,
@@ -14,6 +16,7 @@ import {
   LayoutDashboard,
   LogOut,
   Mail,
+  MapPin,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
@@ -26,6 +29,7 @@ import {
   ShieldCheck,
   Server,
   Trash2,
+  TrendingUp,
   Users,
   Wallet,
   X,
@@ -83,17 +87,32 @@ type Page =
   | 'Client Lab'
   | 'Settings'
   | 'Infrastructure';
-const navigation = [
-  { label: 'Overview', icon: LayoutDashboard },
-  { label: 'Invoices', icon: FileText },
-  { label: 'Quotations', icon: BookOpen },
-  { label: 'Clients', icon: Users },
-  { label: 'Item library', icon: Package },
-  { label: 'Expenses', icon: Wallet },
-  { label: 'Reports', icon: BarChart3 },
-  { label: 'Source library', icon: Upload },
-  { label: 'Templates', icon: Palette },
-  { label: 'Client Lab', icon: FlaskConical },
+const navGroups = [
+  {
+    caption: 'DAILY WORK',
+    items: [
+      { label: 'Overview', icon: LayoutDashboard },
+      { label: 'Invoices', icon: FileText },
+      { label: 'Quotations', icon: BookOpen },
+      { label: 'Clients', icon: Users },
+    ],
+  },
+  {
+    caption: 'FINANCE & ASSETS',
+    items: [
+      { label: 'Item library', icon: Package },
+      { label: 'Expenses', icon: Wallet },
+      { label: 'Reports', icon: BarChart3 },
+      { label: 'Source library', icon: Upload },
+    ],
+  },
+  {
+    caption: 'DESIGN & STUDIO',
+    items: [
+      { label: 'Templates', icon: Palette },
+      { label: 'Client Lab', icon: FlaskConical },
+    ],
+  },
 ] as const;
 const localKey = 'itz-studio-local-v1';
 const auditFieldLabels: Record<string, string> = {
@@ -794,39 +813,61 @@ export function Studio() {
           </div>
           <ShieldCheck size={16} />
         </div>
-        <span className="nav-caption">WORKSPACE</span>
-        <nav>
-          {navigation.map(({ label, icon: Icon }) => (
-            <button
-              key={label}
-              title={label}
-              aria-label={label}
-              className={page === label && !editor ? 'active' : ''}
-              onClick={() => {
-                go(label);
-              }}
-            >
-              <Icon size={19} />
-              <span>{label}</span>
-              {label === 'Invoices' && w.documents.length > 0 && (
-                <small>{w.documents.filter((d) => d.kind === 'invoice').length}</small>
-              )}
-            </button>
+        <nav aria-label="Workspace navigation">
+          {navGroups.map((group) => (
+            <div className="nav-group" key={group.caption}>
+              <span className="nav-caption">{group.caption}</span>
+              {group.items.map(({ label, icon: Icon }) => {
+                const count =
+                  label === 'Invoices'
+                    ? w.documents.filter((d) => d.kind === 'invoice').length
+                    : label === 'Quotations'
+                      ? w.documents.filter((d) => d.kind === 'quotation').length
+                      : 0;
+                const hasOverdue =
+                  label === 'Invoices' &&
+                  w.documents.some((d) => d.kind === 'invoice' && statusOf(d) === 'overdue');
+                return (
+                  <button
+                    key={label}
+                    title={label}
+                    aria-label={label}
+                    className={page === label && !editor ? 'active' : ''}
+                    onClick={() => {
+                      go(label);
+                    }}
+                  >
+                    <Icon size={18} />
+                    <span>{label}</span>
+                    {count > 0 && (
+                      <small className={'nav-badge' + (hasOverdue ? ' warn' : '')}>
+                        {count}
+                      </small>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           ))}
           {role === 'technical_admin' && (
-            <button
-              title="Infrastructure"
-              aria-label="Infrastructure"
-              className={page === 'Infrastructure' && !editor ? 'active' : ''}
-              onClick={() => go('Infrastructure')}
-            >
-              <Server size={19} />
-              <span>Infrastructure</span>
-            </button>
+            <div className="nav-group">
+              <span className="nav-caption">SYSTEM</span>
+              <button
+                title="Infrastructure"
+                aria-label="Infrastructure"
+                className={page === 'Infrastructure' && !editor ? 'active' : ''}
+                onClick={() => go('Infrastructure')}
+              >
+                <Server size={18} />
+                <span>Infrastructure</span>
+              </button>
+            </div>
           )}
         </nav>
         <div className="sidebar-bottom">
-          <a className="button" href="/">Public website</a>
+          <a className="button sidebar-site-link" href="/">
+            Public website <ArrowUpRight size={14} />
+          </a>
           <div className="studio-note">
             <span className="little-cross">+</span>
             <strong>
@@ -895,8 +936,31 @@ export function Studio() {
             <strong>{editor ? 'Document studio' : page}</strong>
           </div>
           <div className="topbar-right">
+            {cloudLoaded && !editor && (
+              <button
+                type="button"
+                className="button primary small topbar-quick-add"
+                onClick={() => start('invoice')}
+              >
+                <Plus size={15} />
+                <span>New invoice</span>
+              </button>
+            )}
             <ThemeSwitcher />
-            <span className="storage-state">
+            <span
+              className={
+                'storage-state ' +
+                (saving
+                  ? 'saving'
+                  : offline
+                    ? 'offline'
+                    : syncError
+                      ? 'delayed'
+                      : cloudLoaded
+                        ? 'connected'
+                        : 'offline')
+              }
+            >
               <span />
               {saving
                 ? 'Saving…'
@@ -991,26 +1055,64 @@ export function Studio() {
                       Billed with confidence.
                     </h2>
                     <p>
-                      Bring every project, payment and client
-                      <br className="desktop-break" /> into one well-crafted workspace.
+                      Bring every project, payment, drawing and client record into one clear,
+                      reliable workspace.
                     </p>
-                    <button className="hero-link" onClick={() => start()}>
-                      Let’s make your next invoice <ArrowUpRight size={18} />
-                    </button>
-                  </div>
-                  <div className="technical-art" aria-hidden="true">
-                    <div className="art-grid" />
-                    <div className="art-frame frame-one" />
-                    <div className="art-frame frame-two" />
-                    <div className="art-frame frame-three" />
-                    <span className="dimension d-top">PRECISION / 001</span>
-                    <span className="dimension d-bottom">ITZ ENGINEERING</span>
-                    <div className="art-cross cross-one">+</div>
-                    <div className="art-cross cross-two">+</div>
-                    <div className="art-label">
-                      <span>DESIGNED TO WORK.</span>
-                      <b>ITZ</b>
+                    <div className="overview-hero-actions">
+                      <button className="hero-link" onClick={() => start()}>
+                        Let’s make your next invoice <ArrowUpRight size={17} />
+                      </button>
+                      <button
+                        className="hero-link-secondary"
+                        onClick={() => setRecordForm({ kind: 'client' })}
+                      >
+                        <Users size={15} /> Add client
+                      </button>
                     </div>
+                  </div>
+                  <div className="overview-blueprint-stage" aria-hidden="true">
+                    <svg
+                      className="overview-cad-svg"
+                      viewBox="0 0 380 190"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      {/* Outer dimension lines */}
+                      <line x1="40" y1="22" x2="340" y2="22" stroke="#8ee5db" strokeOpacity="0.65" strokeWidth="1" />
+                      <line x1="40" y1="16" x2="40" y2="30" stroke="#8ee5db" strokeOpacity="0.65" strokeWidth="1" />
+                      <line x1="340" y1="16" x2="340" y2="30" stroke="#8ee5db" strokeOpacity="0.65" strokeWidth="1" />
+                      <text x="190" y="16" textAnchor="middle" fill="#8ee5db" fontSize="9" fontFamily="monospace" letterSpacing="1.2">
+                        3000 MM · STEEL FRAME ELEVATION
+                      </text>
+                      {/* Main steel frame */}
+                      <rect x="40" y="42" width="300" height="114" stroke="#e4ecfb" strokeWidth="2.5" />
+                      <rect x="46" y="48" width="288" height="102" stroke="#a6c4f5" strokeOpacity="0.5" strokeWidth="1" />
+                      {/* Structural bays */}
+                      <line x1="140" y1="42" x2="140" y2="156" stroke="#e4ecfb" strokeWidth="2" />
+                      <line x1="240" y1="42" x2="240" y2="156" stroke="#e4ecfb" strokeWidth="2" />
+                      {/* Horizontal louvers / glazing mullions */}
+                      <line x1="46" y1="74" x2="134" y2="74" stroke="#ffae7a" strokeOpacity="0.7" strokeWidth="1.2" />
+                      <line x1="46" y1="98" x2="134" y2="98" stroke="#ffae7a" strokeOpacity="0.7" strokeWidth="1.2" />
+                      <line x1="46" y1="122" x2="134" y2="122" stroke="#ffae7a" strokeOpacity="0.7" strokeWidth="1.2" />
+                      <line x1="146" y1="74" x2="234" y2="74" stroke="#8ee5db" strokeOpacity="0.6" strokeWidth="1.2" />
+                      <line x1="146" y1="98" x2="234" y2="98" stroke="#8ee5db" strokeOpacity="0.6" strokeWidth="1.2" />
+                      <line x1="146" y1="122" x2="234" y2="122" stroke="#8ee5db" strokeOpacity="0.6" strokeWidth="1.2" />
+                      {/* Diagonal bracing hint */}
+                      <line x1="246" y1="48" x2="334" y2="150" stroke="#a6c4f5" strokeOpacity="0.35" strokeDasharray="4 4" />
+                      <line x1="334" y1="48" x2="246" y2="150" stroke="#a6c4f5" strokeOpacity="0.35" strokeDasharray="4 4" />
+                      {/* Side height dimension */}
+                      <line x1="358" y1="42" x2="358" y2="156" stroke="#ffae7a" strokeOpacity="0.75" strokeWidth="1" />
+                      <line x1="352" y1="42" x2="364" y2="42" stroke="#ffae7a" strokeOpacity="0.75" strokeWidth="1" />
+                      <line x1="352" y1="156" x2="364" y2="156" stroke="#ffae7a" strokeOpacity="0.75" strokeWidth="1" />
+                      {/* Title stamp */}
+                      <rect x="40" y="166" width="300" height="18" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" />
+                      <text x="50" y="178" fill="#c8d4f0" fontSize="8.5" fontFamily="monospace" letterSpacing="1">
+                        ITZ-DWG-01 · STUDIO EDITION
+                      </text>
+                      <text x="330" y="178" textAnchor="end" fill="#ffae7a" fontSize="8.5" fontFamily="monospace" letterSpacing="1">
+                        SCALE 1:25
+                      </text>
+                    </svg>
                   </div>
                 </div>
                 <div className="row-heading">
@@ -1026,11 +1128,13 @@ export function Studio() {
                     value={money(received, currency)}
                     detail="Recorded invoice payments"
                     accent
+                    icon={<TrendingUp size={16} />}
                   />
                   <Stat
                     label="Awaiting payment"
                     value={money(outstanding, currency)}
                     detail={`${invoices.filter((d) => totals(d).balance > 0).length} open invoices`}
+                    icon={<Clock size={16} />}
                   />
                   <Stat
                     label="Overdue"
@@ -1039,11 +1143,14 @@ export function Studio() {
                       currency,
                     )}
                     detail={`${overdue.length} invoices need a follow-up`}
+                    tone={overdue.length > 0 ? 'alert' : 'default'}
+                    icon={<AlertCircle size={16} />}
                   />
                   <Stat
                     label="Expenses paid"
                     value={money(expenses, currency)}
                     detail="Materials, labour & running costs"
+                    icon={<Wallet size={16} />}
                   />
                 </div>
                 <div className="overview-analytics">
@@ -2127,14 +2234,15 @@ export function Studio() {
         />
       )}
       {authOpen && (
-        <Modal
-          title={
-            authMode === 'reset'
-              ? 'Reset your password'
-              : authMode === 'update'
-                ? 'Choose a new password'
-                : 'Sign in to ITZ Studio'
-          }
+        <AuthDialog
+          authMode={authMode}
+          setAuthMode={setAuthMode}
+          authError={authError}
+          setAuthError={setAuthError}
+          authBusy={authBusy}
+          setAuthBusy={setAuthBusy}
+          role={role}
+          cloudLoaded={cloudLoaded}
           onClose={() => {
             if (!role || !cloudLoaded) {
               setAuthError('An authorized administrator sign-in is required.');
@@ -2143,109 +2251,17 @@ export function Studio() {
             setAuthOpen(false);
             setAuthError('');
           }}
-        >
-          <form
-            className="modal-body auth-form"
-            onSubmit={async (e) => {
-              e.preventDefault();
-              setAuthBusy(true);
-              setAuthError('');
-              const f = new FormData(e.currentTarget);
-              const email = String(f.get('email') || '');
-              const password = String(f.get('password') || '');
-              try {
-                const client = createClient();
-                if (authMode === 'reset') {
-                  const { error } = await client.auth.resetPasswordForEmail(email, {
-                    redirectTo: window.location.origin + '/auth/callback?recovery=1',
-                  });
-                  if (error) throw error;
-                  setAuthError('If that account exists, a password reset link has been sent.');
-                } else if (authMode === 'update') {
-                  const { error } = await client.auth.updateUser({ password });
-                  if (error) throw error;
-                  setAuthMode('signin');
-                  setAuthError('Password updated. Sign in to open your workspace.');
-                } else {
-                  const { error } = await client.auth.signInWithPassword({ email, password });
-                  if (error) throw error;
-                  const response = await fetch('/api/auth/profile', { cache: 'no-store' });
-                  const profile = await response.json();
-                  if (!response.ok) {
-                    await client.auth.signOut();
-                    throw new Error(profile.error || 'This account is not authorized.');
-                  }
-                  setRole(profile.role);
-                  setUser(profile.email || email);
-                  setAuthOpen(false);
-                  setAuthError('');
-                  setReady(true);
-                  notify(`Signed in as ${profile.displayName}.`);
-                  await openCloud();
-                }
-              } catch (e) {
-                setAuthError(e instanceof Error ? e.message : 'Authentication failed.');
-              } finally {
-                setAuthBusy(false);
-              }
-            }}
-          >
-            <div className="auth-symbol">
-              <Cloud size={28} />
-            </div>
-            <p className="muted">
-              Sign in with an administrator account. Only the business and technical admin accounts
-              configured for this app can continue.
-            </p>
-            {authMode !== 'update' && (
-              <Field label="Email address">
-                <input name="email" type="email" autoComplete="email" required />
-              </Field>
-            )}
-            {authMode !== 'reset' && (
-              <Field label="Password">
-                <input
-                  name="password"
-                  type="password"
-                  minLength={authMode === 'signin' ? 1 : 12}
-                  autoComplete={authMode === 'signin' ? 'current-password' : 'new-password'}
-                  required
-                />
-              </Field>
-            )}
-            {authError && (
-              <p className="auth-message" role="status">
-                {authError}
-              </p>
-            )}
-            <button className="button primary" disabled={authBusy}>
-              {authBusy
-                ? 'Please wait…'
-                : authMode === 'signin'
-                  ? 'Sign in'
-                  : authMode === 'reset'
-                    ? 'Send reset link'
-                    : 'Update password'}
-            </button>
-            {role && !cloudLoaded && (
-              <button type="button" className="button" disabled={authBusy} onClick={openCloud}>
-                Retry cloud connection
-              </button>
-            )}
-            <div className="auth-links">
-              <button
-                type="button"
-                className="text-button"
-                onClick={() => {
-                  setAuthMode(authMode === 'reset' ? 'signin' : 'reset');
-                  setAuthError('');
-                }}
-              >
-                {authMode === 'reset' ? 'Back to sign in' : 'Forgot password?'}
-              </button>
-            </div>
-          </form>
-        </Modal>
+          onSignedIn={async (profile, email) => {
+            setRole(profile.role);
+            setUser(profile.email || email);
+            setAuthOpen(false);
+            setAuthError('');
+            setReady(true);
+            notify(`Signed in as ${profile.displayName}.`);
+            await openCloud();
+          }}
+          onRetryCloud={openCloud}
+        />
       )}
       {help && (
         <Modal title="A little guide to your workspace" onClose={() => setHelp(false)}>
@@ -2442,6 +2458,202 @@ function InfrastructurePanel({ email }: { email: string }) {
   );
 }
 
+function AuthDialog({
+  authMode,
+  setAuthMode,
+  authError,
+  setAuthError,
+  authBusy,
+  setAuthBusy,
+  role,
+  cloudLoaded,
+  onClose,
+  onSignedIn,
+  onRetryCloud,
+}: {
+  authMode: 'signin' | 'reset' | 'update';
+  setAuthMode: (mode: 'signin' | 'reset' | 'update') => void;
+  authError: string;
+  setAuthError: (msg: string) => void;
+  authBusy: boolean;
+  setAuthBusy: (busy: boolean) => void;
+  role: 'business_admin' | 'technical_admin' | null;
+  cloudLoaded: boolean;
+  onClose: () => void;
+  onSignedIn: (
+    profile: { role: 'business_admin' | 'technical_admin'; email?: string; displayName: string },
+    email: string,
+  ) => Promise<void>;
+  onRetryCloud: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    el?.showModal();
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      el?.close();
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
+  const title =
+    authMode === 'reset'
+      ? 'Reset your password'
+      : authMode === 'update'
+        ? 'Choose a new password'
+        : 'Sign in to ITZ Studio';
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby="auth-dialog-heading"
+      className="modal auth-modal"
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+    >
+      <div className="auth-split">
+        <div className="auth-showcase">
+          <div className="auth-showcase-brand">
+            <img src="/brand/logo/helmet.webp" alt="" width={44} height={44} />
+            <div>
+              <strong>ITZ ENGINEERING</strong>
+              <span>Business Studio</span>
+            </div>
+          </div>
+          <div className="auth-showcase-body">
+            <img
+              src="/brand/logo/emblem-mono-navy.webp"
+              alt=""
+              className="auth-showcase-emblem"
+              width={170}
+              height={88}
+            />
+            <h3>Measured workmanship, from brief to final receipt.</h3>
+            <p>
+              Manage itemised quotations, invoices, client links, recorded payments and source
+              records inside one shared cloud workspace.
+            </p>
+          </div>
+          <div className="auth-showcase-meta">
+            <MapPin size={14} />
+            <span>I.T.Z METAL WORKS LTD · BWAISE, KAMPALA</span>
+          </div>
+        </div>
+
+        <div className="auth-panel">
+          <div className="auth-panel-header">
+            <h2 id="auth-dialog-heading">{title}</h2>
+            {role && cloudLoaded && (
+              <button className="icon-button" aria-label="Close dialog" onClick={onClose}>
+                <X size={18} />
+              </button>
+            )}
+          </div>
+          <form
+            className="auth-form"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setAuthBusy(true);
+              setAuthError('');
+              const f = new FormData(e.currentTarget);
+              const email = String(f.get('email') || '');
+              const password = String(f.get('password') || '');
+              try {
+                const client = createClient();
+                if (authMode === 'reset') {
+                  const { error } = await client.auth.resetPasswordForEmail(email, {
+                    redirectTo: window.location.origin + '/auth/callback?recovery=1',
+                  });
+                  if (error) throw error;
+                  setAuthError('If that account exists, a password reset link has been sent.');
+                } else if (authMode === 'update') {
+                  const { error } = await client.auth.updateUser({ password });
+                  if (error) throw error;
+                  setAuthMode('signin');
+                  setAuthError('Password updated. Sign in to open your workspace.');
+                } else {
+                  const { error } = await client.auth.signInWithPassword({ email, password });
+                  if (error) throw error;
+                  const response = await fetch('/api/auth/profile', { cache: 'no-store' });
+                  const profile = await response.json();
+                  if (!response.ok) {
+                    await client.auth.signOut();
+                    throw new Error(profile.error || 'This account is not authorized.');
+                  }
+                  await onSignedIn(profile, email);
+                }
+              } catch (err) {
+                setAuthError(err instanceof Error ? err.message : 'Authentication failed.');
+              } finally {
+                setAuthBusy(false);
+              }
+            }}
+          >
+            <p className="muted">
+              Sign in with an administrator account. Only the business and technical admin accounts
+              configured for this app can continue.
+            </p>
+            {authMode !== 'update' && (
+              <Field label="Email address">
+                <input name="email" type="email" autoComplete="email" required />
+              </Field>
+            )}
+            {authMode !== 'reset' && (
+              <Field label="Password">
+                <input
+                  name="password"
+                  type="password"
+                  minLength={authMode === 'signin' ? 1 : 12}
+                  autoComplete={authMode === 'signin' ? 'current-password' : 'new-password'}
+                  required
+                />
+              </Field>
+            )}
+            {authError && (
+              <p className="auth-message" role="status">
+                {authError}
+              </p>
+            )}
+            <button className="button primary" disabled={authBusy}>
+              {authBusy
+                ? 'Please wait…'
+                : authMode === 'signin'
+                  ? 'Sign in'
+                  : authMode === 'reset'
+                    ? 'Send reset link'
+                    : 'Update password'}
+            </button>
+            {role && !cloudLoaded && (
+              <button type="button" className="button" disabled={authBusy} onClick={onRetryCloud}>
+                Retry cloud connection
+              </button>
+            )}
+            <div className="auth-links">
+              <button
+                type="button"
+                className="text-button"
+                onClick={() => {
+                  setAuthMode(authMode === 'reset' ? 'signin' : 'reset');
+                  setAuthError('');
+                }}
+              >
+                {authMode === 'reset' ? 'Back to sign in' : 'Forgot password?'}
+              </button>
+              <a className="text-button" href="/">
+                ← Public website
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
 function CashChart({ workspace, currency }: { workspace: Workspace; currency: Currency }) {
   const base = new Date(today() + 'T12:00:00Z');
   const months = Array.from({ length: 6 }, (_, i) => {
@@ -2462,6 +2674,9 @@ function CashChart({ workspace, currency }: { workspace: Workspace; currency: Cu
       outgoing,
     };
   });
+  const totalIn = months.reduce((a, m) => a + m.incoming, 0);
+  const totalOut = months.reduce((a, m) => a + m.outgoing, 0);
+  const net = totalIn - totalOut;
   const max = Math.max(1, ...months.flatMap((m) => [m.incoming, m.outgoing]));
   return (
     <>
@@ -2476,12 +2691,12 @@ function CashChart({ workspace, currency }: { workspace: Workspace; currency: Cu
             <div className="bar-pair">
               <div
                 className="bar incoming"
-                style={{ height: Math.max(m.incoming ? 2 : 0, (m.incoming / max) * 100) + '%' }}
+                style={{ height: Math.max(m.incoming ? 4 : 0, (m.incoming / max) * 100) + '%' }}
                 title={`${m.label} received: ${money(m.incoming, currency)}`}
               />
               <div
                 className="bar outgoing"
-                style={{ height: Math.max(m.outgoing ? 2 : 0, (m.outgoing / max) * 100) + '%' }}
+                style={{ height: Math.max(m.outgoing ? 4 : 0, (m.outgoing / max) * 100) + '%' }}
                 title={`${m.label} expenses: ${money(m.outgoing, currency)}`}
               />
             </div>
@@ -2492,11 +2707,14 @@ function CashChart({ workspace, currency }: { workspace: Workspace; currency: Cu
       <div className="chart-legend">
         <span>
           <i />
-          Received
+          Received ({money(totalIn, currency)})
         </span>
         <span>
           <i />
-          Expenses
+          Expenses ({money(totalOut, currency)})
+        </span>
+        <span className={'chart-net-pill ' + (net > 0 ? 'positive' : net < 0 ? 'negative' : '')}>
+          Net: {money(net, currency)}
         </span>
       </div>
       <details className="chart-data">
@@ -2505,16 +2723,16 @@ function CashChart({ workspace, currency }: { workspace: Workspace; currency: Cu
           <thead>
             <tr>
               <th>Month</th>
-              <th>Received</th>
-              <th>Expenses</th>
+              <th className="number">Received</th>
+              <th className="number">Expenses</th>
             </tr>
           </thead>
           <tbody>
             {months.map((m) => (
               <tr key={m.key}>
                 <td>{m.key}</td>
-                <td>{money(m.incoming, currency)}</td>
-                <td>{money(m.outgoing, currency)}</td>
+                <td className="number">{money(m.incoming, currency)}</td>
+                <td className="number">{money(m.outgoing, currency)}</td>
               </tr>
             ))}
           </tbody>

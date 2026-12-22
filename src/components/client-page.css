@@ -1,12 +1,14 @@
 .client-page {
-  background-color: var(--navy-deep);
+  background-color: var(--brand-navy);
   background-image:
-    linear-gradient(#ffffff05 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff05 1px, transparent 1px);
-  background-size: 28px 28px;
-  color: #e9f0f5;
+    radial-gradient(ellipse 90% 55% at 15% 0%, rgba(142, 229, 219, 0.14), transparent 58%),
+    radial-gradient(ellipse 70% 45% at 95% 100%, rgba(255, 174, 122, 0.14), transparent 60%),
+    linear-gradient(#ffffff07 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff07 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  color: #edf2f8;
   min-height: 100vh;
-  padding: 24px 16px;
+  padding: 28px 18px;
   font-family: 'Work Sans', sans-serif;
   overflow-wrap: anywhere;
 }
@@ -81,17 +83,21 @@
 .client-page .cp-titleblock {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 1px solid #ffffff40;
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(14, 27, 61, 0.55);
 }
 .client-page .cp-titleblock > div {
-  padding: 14px;
-  border: 1px solid #ffffff20;
+  padding: 15px 16px;
+  border: 1px solid #ffffff16;
   min-width: 0;
 }
 .client-page .cp-titleblock strong {
   display: block;
-  font-size: 12px;
-  margin-top: 6px;
+  font-size: 13px;
+  margin-top: 5px;
+  color: #ffffff;
 }
 .client-page .cp-summary {
   display: flex;
@@ -108,25 +114,34 @@
 }
 .client-page .cp-stamp {
   display: inline-block;
-  border: 1px solid #f5a268;
-  padding: 8px 12px;
-  color: #f5a268;
+  border: 1px solid #ffae7a;
+  background: rgba(255, 174, 122, 0.12);
+  border-radius: 999px;
+  padding: 7px 14px;
+  color: #ffcaa3;
   text-transform: uppercase;
   font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.08em;
 }
 .client-page button,
 .client-page .cp-actions a {
-  border: 1px solid #859bb0;
-  background: transparent;
-  color: #f1f6fa;
-  border-radius: 3px;
-  padding: 12px 18px;
+  border: 1px solid #8fa3bd;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f7fb;
+  border-radius: 7px;
+  padding: 11px 18px;
   min-height: 44px;
   font:
     600 14px 'Work Sans',
     sans-serif;
   cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.client-page button:hover:not(:disabled),
+.client-page .cp-actions a:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #8ee5db;
 }
 .client-page button:disabled {
   opacity: 0.6;
@@ -152,7 +167,9 @@
   color: #172d43;
   padding: 0;
   margin: 28px 0;
-  box-shadow: 0 20px 60px #0003;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.36);
 }
 .client-page .cp-sheet .document {
   width: 100%;

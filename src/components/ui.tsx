@@ -136,15 +136,32 @@ export function Stat({
   value,
   detail,
   accent = false,
+  tone,
+  icon,
 }: {
   label: string;
   value: string;
   detail: string;
   accent?: boolean;
+  tone?: 'default' | 'accent' | 'alert';
+  icon?: ReactNode;
 }) {
+  const cls =
+    tone === 'alert'
+      ? 'stat alert-tone'
+      : accent || tone === 'accent'
+        ? 'stat accent'
+        : 'stat';
   return (
-    <div className={'stat ' + (accent ? 'accent' : '')}>
-      <div className="stat-label">{label}</div>
+    <div className={cls}>
+      <div className="stat-label">
+        <span>{label}</span>
+        {icon && (
+          <span className="stat-icon-chip" aria-hidden="true">
+            {icon}
+          </span>
+        )}
+      </div>
       <strong>{value}</strong>
       <small>{detail}</small>
     </div>

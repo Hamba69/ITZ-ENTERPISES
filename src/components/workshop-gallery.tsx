@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { ChevronLeft, ChevronRight, Expand } from 'lucide-react';
 import images from '@/data/gallery-images.json';
+
 export function WorkshopGallery() {
   const [category, setCategory] = useState('All photographs'),
     [expanded, setExpanded] = useState(false),
@@ -10,12 +12,15 @@ export function WorkshopGallery() {
     trigger = useRef<HTMLButtonElement | null>(null);
   const filtered = images.filter((i) => category === 'All photographs' || i.category === category);
   const touchStart = useRef<number | null>(null);
+
   const movePhoto = (direction: number) => {
     if (!selected || !filtered.length) return;
     const index = filtered.findIndex((item) => item.id === selected.id);
     setSelected(filtered[(index + direction + filtered.length) % filtered.length]);
   };
+
   const visible = expanded ? filtered : filtered.slice(0, 8);
+
   useEffect(() => {
     if (selected) dialog.current?.showModal();
     else {
@@ -23,12 +28,15 @@ export function WorkshopGallery() {
       trigger.current?.focus();
     }
   }, [selected]);
+
   return (
     <section className="site-section site-container" id="archive">
       <div className="site-heading">
         <div>
           <p className="site-kicker">The work, up close</p>
-          <h2>Inside the archive.</h2>
+          <h2>
+            Inside the <em>archive.</em>
+          </h2>
         </div>
         <p>
           Explore {images.length} photographs of metalwork, structures and fabrication details from
@@ -36,18 +44,25 @@ export function WorkshopGallery() {
         </p>
       </div>
       <div className="site-filters" aria-label="Filter archive photographs">
-        {['All photographs', ...new Set(images.map((i) => i.category))].map((c) => (
-          <button
-            key={c}
-            aria-pressed={category === c}
-            onClick={() => {
-              setCategory(c);
-              setExpanded(false);
-            }}
-          >
-            {c}
-          </button>
-        ))}
+        {['All photographs', ...new Set(images.map((i) => i.category))].map((c) => {
+          const count =
+            c === 'All photographs'
+              ? images.length
+              : images.filter((i) => i.category === c).length;
+          return (
+            <button
+              key={c}
+              aria-pressed={category === c}
+              onClick={() => {
+                setCategory(c);
+                setExpanded(false);
+              }}
+            >
+              {c}
+              <span className="site-filter-count">{count}</span>
+            </button>
+          );
+        })}
       </div>
       <div className="site-archive-grid">
         {visible.map((i) => (
@@ -62,9 +77,14 @@ export function WorkshopGallery() {
           >
             <span className="site-archive-photo">
               <Image src={i.image} alt={i.alt} fill sizes="(max-width:600px) 50vw, 25vw" />
+              <span className="site-archive-expand" aria-hidden="true">
+                <Expand size={14} />
+              </span>
             </span>
-            <span>{i.title}</span>
-            <small>{i.category}</small>
+            <span className="site-archive-meta">
+              <span className="site-archive-title">{i.title}</span>
+              <small>{i.category}</small>
+            </span>
           </button>
         ))}
       </div>
@@ -83,22 +103,40 @@ export function WorkshopGallery() {
         className="site-photo-dialog"
         aria-label="Workshop photograph"
         onCancel={() => setSelected(null)}
-        onKeyDown={(event) => {
-          if (event.key === 'ArrowRight') { event.preventDefault(); movePhoto(1); }
-          if (event.key === 'ArrowLeft') { event.preventDefault(); movePhoto(-1); }
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setSelected(null);
         }}
-        onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            movePhoto(1);
+          }
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            movePhoto(-1);
+          }
+        }}
+        onTouchStart={(event) => {
+          touchStart.current = event.touches[0]?.clientX ?? null;
+        }}
         onTouchEnd={(event) => {
           const end = event.changedTouches[0]?.clientX;
-          if (touchStart.current !== null && end !== undefined && Math.abs(end - touchStart.current) > 60) {
+          if (
+            touchStart.current !== null &&
+            end !== undefined &&
+            Math.abs(end - touchStart.current) > 60
+          ) {
             movePhoto(end < touchStart.current ? 1 : -1);
           }
           touchStart.current = null;
         }}
       >
-        <button className="site-button secondary" onClick={() => setSelected(null)}>
-          Close photograph
-        </button>
+        <div className="site-dialog-topbar">
+          <span className="site-kicker">{selected?.category}</span>
+          <button className="site-button secondary" onClick={() => setSelected(null)}>
+            Close photograph
+          </button>
+        </div>
         {selected && (
           <>
             <Image
@@ -109,11 +147,20 @@ export function WorkshopGallery() {
               sizes="90vw"
             />
             <div className="site-photo-controls" aria-label="Photograph controls">
-              <button type="button" onClick={() => movePhoto(-1)}>Previous photograph</button>
-              <p aria-live="polite">{selected.title} <small>({filtered.findIndex((item) => item.id === selected.id) + 1} of {filtered.length})</small></p>
-              <button type="button" onClick={() => movePhoto(1)}>Next photograph</button>
+              <button type="button" onClick={() => movePhoto(-1)}>
+                <ChevronLeft size={16} /> Previous photograph
+              </button>
+              <p aria-live="polite">
+                {selected.title}{' '}
+                <small>
+                  ({filtered.findIndex((item) => item.id === selected.id) + 1} of {filtered.length})
+                </small>
+              </p>
+              <button type="button" onClick={() => movePhoto(1)}>
+                Next photograph <ChevronRight size={16} />
+              </button>
             </div>
-            <small>{selected.category} · Supplied workshop archive</small>
+            <small>{selected.category} · Supplied workshop archive · Use arrow keys to browse</small>
           </>
         )}
       </dialog>
