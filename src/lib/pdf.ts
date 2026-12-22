@@ -1,14 +1,15 @@
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import {brandEmblemData} from './brand-assets';
 import { formatDate, lineTotal, totals, type Invoice } from './business';
 import type { ReceiptSnapshot } from './client-links';
 export function exportReceiptPdf(receipt: ReceiptSnapshot, superseded = false) {
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
   const font = receipt.font === 'serif' ? 'times' : receipt.font === 'mono' ? 'courier' : 'helvetica';
-  const color = { industrial: [10,77,140], forge: [196,91,24], editorial: [52,61,72], blueprint: [36,116,107] }[receipt.template] as [number,number,number];
+  const color = { industrial: [11,35,132], forge: [185,67,29], editorial: [52,61,72], blueprint: [36,116,107] }[receipt.template] as [number,number,number];
   pdf.setFillColor(...color); pdf.rect(0,0,210,4,'F');
   pdf.setFont(font,'bold'); pdf.setTextColor(...color); pdf.setFontSize(23); pdf.text('PAYMENT RECEIPT',16,24);
-  pdf.setFontSize(11); pdf.text(receipt.number,16,34);
+  pdf.setFontSize(11); pdf.text(receipt.number,16,34); pdf.addImage(brandEmblemData,'PNG',166,20,28,14.5);
   autoTable(pdf, { startY: 44, margin: 16, theme: 'striped', styles: { font, fontSize: 10, cellPadding: 4 }, headStyles: { fillColor: color }, head: [['DETAIL','RECORD']], body: [
     ['Status',superseded ? 'SUPERSEDED - retained for reference; replaced or removed payment.' : 'Recorded payment'],
     ['Date',formatDate(receipt.payment.date)], ['Received from',receipt.client.name],
@@ -22,8 +23,8 @@ export function exportReceiptPdf(receipt: ReceiptSnapshot, superseded = false) {
 export function exportPdf(doc: Invoice) {
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
   const colors = {
-    industrial: [10, 77, 140],
-    forge: [196, 91, 24],
+    industrial: [11, 35, 132],
+    forge: [185, 67, 29],
     editorial: [52, 61, 72],
     blueprint: [36, 116, 107],
   } as const;
@@ -51,6 +52,7 @@ export function exportPdf(doc: Invoice) {
   pdf.line(16, 23, 31, 23);
   pdf.setFontSize(8);
   pdf.text('ENGINEERING / BUSINESS STUDIO', 16, 27);
+  pdf.addImage(brandEmblemData,'PNG',52,11,27,14);
   pdf.setFont(font, 'bold');
   pdf.setFontSize(23);
   pdf.text(doc.kind === 'invoice' ? 'INVOICE' : 'QUOTATION', 194, 21, { align: 'right' });

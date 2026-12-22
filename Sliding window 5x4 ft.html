@@ -1,0 +1,177 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sliding window 5x4 ft</title>
+<meta name="claude:search" content="Interactive 3D drawing and spec sheet for a black steel sliding window, 5 ft by 4 ft, with a burglar-proof grille. Rotate the model, jump to any face, and read the dimensions, cutting list and security details. Made for a metal fabrication workshop to show clients.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one column workshop drawing sheet. Title block, 3D viewer on a fixed light grey plate, then spec tables. */
+:root{--bg:#f3f3f1;--fg:#161616;--muted:#5c5c58;--line:#d6d6d1;--panel:#ffffff;--accent:#0f6e56;--accent-fg:#ffffff;--plate:#e6e6e3;--display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;--body:"Inter","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--fg:#ececea;--muted:#a3a39d;--line:#2e2e2b;--panel:#1b1b19;--accent:#5dcaa5;--accent-fg:#0b0b0a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121211;--fg:#ececea;--muted:#a3a39d;--line:#2e2e2b;--panel:#1b1b19;--accent:#5dcaa5;--accent-fg:#0b0b0a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.6;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;font-weight:700}
+h2{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+p{margin:0 0 10px}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.title{display:flex;flex-direction:column;gap:8px;border-bottom:2px solid var(--fg);padding-bottom:16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.875rem;color:var(--muted)}
+.viewer{background:var(--plate);border-radius:10px;overflow:hidden;position:relative;touch-action:none}
+canvas{display:block;width:100%;height:400px;touch-action:none}
+.hint{position:absolute;left:10px;bottom:8px;font-size:.75rem;color:#444}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls button{font:inherit;font-size:.8125rem;padding:7px 12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;cursor:pointer}
+.controls button:hover{border-color:var(--accent)}
+.controls button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:.875rem}
+.opts label{display:flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fact{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:12px 14px;min-width:0}
+.fact b{display:block;font-family:var(--display);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fact span{font-size:.8125rem;color:var(--muted)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.875rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+ul{margin:0;padding-left:1.2rem}
+li{margin-bottom:6px}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--muted);font-size:.9rem;border-radius:0}
+</style>
+<div class="wrap">
+<div class="title">
+<span class="eyebrow">Itz Metal Works · Client drawing</span>
+<h1>Sliding window, 5 ft by 4 ft, with burglar proofing</h1>
+<div class="meta"><span>Finish: black</span><span>Units: inches (mm)</span><span>Outside faces +Z, inside faces −Z</span></div>
+</div>
+
+<section>
+<div class="viewer"><canvas id="c" aria-label="Interactive 3D model of the sliding window with grille"></canvas><div class="hint">Drag to rotate</div></div>
+<div class="controls" style="margin-top:10px" id="views">
+<button data-t="0.75" data-p="1.2">3D outside</button>
+<button data-t="3.89" data-p="1.2">3D inside</button>
+<button data-t="0" data-p="1.5708">Front</button>
+<button data-t="3.1416" data-p="1.5708">Back</button>
+<button data-t="-1.5708" data-p="1.5708">Left</button>
+<button data-t="1.5708" data-p="1.5708">Right</button>
+<button data-t="0" data-p="0.05">Top</button>
+<button data-t="0" data-p="3.09">Bottom</button>
+</div>
+<div class="opts" style="margin-top:10px">
+<label><input type="checkbox" id="tg" checked> Grille</label>
+<label><input type="checkbox" id="td" checked> Dimensions</label>
+<label>Zoom <input type="range" id="zm" min="110" max="260" value="190" step="1" style="width:120px"></label>
+</div>
+</section>
+
+<section>
+<h2>Key dimensions</h2>
+<div class="grid">
+<div class="fact"><b>5 ft × 4 ft</b><span>Window, 60 in × 48 in (1524 × 1219 mm)</span></div>
+<div class="fact"><b>4 in deep</b><span>Frame depth, 102 mm</span></div>
+<div class="fact"><b>64 in × 52 in</b><span>Grille overall, 1626 × 1321 mm</span></div>
+<div class="fact"><b>2 sashes</b><span>31 in × 44 in each, overlapping 6 in at the middle</span></div>
+</div>
+</section>
+
+<section>
+<h2>Cutting list</h2>
+<div class="scroll"><table>
+<thead><tr><th>Part</th><th>Qty</th><th>Length</th><th>Section</th></tr></thead>
+<tbody>
+<tr><td>Frame head and sill</td><td>2</td><td>60 in (1524 mm)</td><td>2 × 4 in (51 × 102 mm)</td></tr>
+<tr><td>Frame jambs</td><td>2</td><td>44 in (1118 mm)</td><td>2 × 4 in (51 × 102 mm)</td></tr>
+<tr><td>Sash top and bottom rails</td><td>4</td><td>31 in (787 mm)</td><td>1.5 × 1.2 in (38 × 30 mm)</td></tr>
+<tr><td>Sash stiles</td><td>4</td><td>41 in (1041 mm)</td><td>1.5 × 1.2 in (38 × 30 mm)</td></tr>
+<tr><td>Glass panes</td><td>2</td><td>28 × 41 in (711 × 1041 mm)</td><td>Thickness to suit</td></tr>
+<tr><td>Grille top and bottom bars</td><td>2</td><td>64 in (1626 mm)</td><td>1.5 × 1.5 in (38 × 38 mm)</td></tr>
+<tr><td>Grille side bars</td><td>2</td><td>49 in (1245 mm)</td><td>1.5 × 1.5 in (38 × 38 mm)</td></tr>
+<tr><td>Grille vertical bars</td><td>14</td><td>49 in (1245 mm)</td><td>Round, 0.7 in (18 mm) diameter</td></tr>
+<tr><td>Grille horizontal flats</td><td>2</td><td>61 in (1549 mm)</td><td>1 × 0.5 in (25 × 13 mm)</td></tr>
+<tr><td>Anchor bolts</td><td>6</td><td>2.5 in (64 mm)</td><td>Size to suit the wall</td></tr>
+<tr><td>Sash lock</td><td>1</td><td>4 in (102 mm) body</td><td>Keyed, on the inside meeting stile</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>How the window works</h2>
+<p>Two sashes slide past each other in separate tracks. The inner sash runs closer to the room and the outer sash runs closer to the outside. They overlap by 6 in at the middle, and the lock sits on the inside meeting stile, so it cannot be reached from outside.</p>
+</section>
+
+<section>
+<h2>Burglar proofing</h2>
+<ul>
+<li>A steel grille sits on the outside face, 64 in × 52 in, so it overlaps the window frame by 2 in on every side.</li>
+<li>14 round vertical bars sit about 4 in apart (centre to centre 4.07 in). Two horizontal flats tie them together so the bars cannot be spread.</li>
+<li>The grille is fixed with 6 anchor bolts into the wall, not into the window frame: one at each corner and one at the middle of the top and bottom bars.</li>
+<li>The sashes close on a keyed lock on the inside meeting stile.</li>
+</ul>
+<p class="note">Not drawn, but recommended for the build: anti-lift blocks in the top track so a sash cannot be lifted out, and welded or tamper-proof heads on the grille bolts. Confirm the wall type before choosing the anchor size.</p>
+</section>
+
+<section>
+<h2>Reading the drawing</h2>
+<p>Teal lines are dimensions. Use the view buttons to see every face: front (outside), back (inside), left, right, top and bottom, plus 3D views from outside and inside. Switch the grille off to see the window on its own.</p>
+</section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var el=document.getElementById('c');
+var W=el.parentElement.clientWidth||380,H=400;
+var r=new THREE.WebGLRenderer({canvas:el,antialias:true});
+r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.setSize(W,H,false);r.setClearColor(0xe6e6e3);
+var sc=new THREE.Scene();
+var cam=new THREE.PerspectiveCamera(35,W/H,1,1000);
+sc.add(new THREE.AmbientLight(0xffffff,0.75));
+[[1,1,1,0.9],[-1,-0.5,-1,0.8],[0,-1,0.3,0.5],[0,1,-0.3,0.5]].forEach(function(a){var l=new THREE.DirectionalLight(0xffffff,a[3]);l.position.set(a[0],a[1],a[2]);sc.add(l);});
+var blk=new THREE.MeshStandardMaterial({color:0x161616,roughness:0.6,metalness:0.1});
+var hw=new THREE.MeshStandardMaterial({color:0x3a3a3a,roughness:0.5,metalness:0.2});
+var gl=new THREE.MeshStandardMaterial({color:0x9ecbe0,transparent:true,opacity:0.32,roughness:0.1,depthWrite:false,side:THREE.DoubleSide});
+var edgeMat=new THREE.LineBasicMaterial({color:0x8a8a8a});
+function box(g,w,h,d,x,y,z,m){var geo=new THREE.BoxGeometry(w,h,d);var me=new THREE.Mesh(geo,m||blk);me.position.set(x,y,z);me.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),edgeMat));g.add(me);return me;}
+function cyl(g,rad,len,x,y,z,ax,m){var me=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,12),m||blk);me.position.set(x,y,z);if(ax==='z')me.rotation.x=Math.PI/2;g.add(me);return me;}
+var win=new THREE.Group();sc.add(win);
+box(win,60,2,4,0,23,0);box(win,60,2,4,0,-23,0);box(win,2,44,4,-29,0,0);box(win,2,44,4,29,0,0);
+function sash(cx,z){
+box(win,31,1.5,1.2,cx,21.25,z);box(win,31,1.5,1.2,cx,-21.25,z);
+box(win,1.5,41,1.2,cx-14.75,0,z);box(win,1.5,41,1.2,cx+14.75,0,z);
+box(win,28,41,0.2,cx,0,z,gl);}
+sash(-12.5,-0.8);sash(12.5,0.8);
+box(win,1.6,4,0.9,2.2,0,-1.75,hw);
+cyl(win,0.45,0.6,2.2,0,-2.4,'z',hw);
+var gr=new THREE.Group();sc.add(gr);
+box(gr,64,1.5,1.5,0,25.25,3.25);box(gr,64,1.5,1.5,0,-25.25,3.25);
+box(gr,1.5,49,1.5,-31.25,0,3.25);box(gr,1.5,49,1.5,31.25,0,3.25);
+for(var i=1;i<=14;i++){cyl(gr,0.35,49,-30.5+i*61/15,0,3.25,'y');}
+box(gr,61,1,0.5,0,8.17,3.25);box(gr,61,1,0.5,0,-8.17,3.25);
+[[-31.25,25.25],[31.25,25.25],[-31.25,-25.25],[31.25,-25.25],[0,25.25],[0,-25.25]].forEach(function(a){cyl(gr,0.45,2.5,a[0],a[1],1.5,'z',hw);});
+var dm=new THREE.Group();sc.add(dm);
+var dmat=new THREE.LineBasicMaterial({color:0x0f6e56,depthTest:false});
+function ln(a,b){var g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0],a[1],a[2]),new THREE.Vector3(b[0],b[1],b[2])]);var l=new THREE.Line(g,dmat);l.renderOrder=10;dm.add(l);}
+function sp(t,x,y,z){var c=document.createElement('canvas');c.width=256;c.height=64;var cx=c.getContext('2d');cx.fillStyle='rgba(255,255,255,0.92)';cx.fillRect(0,0,256,64);cx.strokeStyle='#0f6e56';cx.lineWidth=3;cx.strokeRect(1.5,1.5,253,61);cx.fillStyle='#085041';cx.font='bold 34px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,128,34);var tx=new THREE.CanvasTexture(c);var s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));s.scale.set(20,5,1);s.position.set(x,y,z);s.renderOrder=11;dm.add(s);}
+function dim(a,b,t){ln(a,b);ln([a[0]-t[0],a[1]-t[1],a[2]-t[2]],[a[0]+t[0],a[1]+t[1],a[2]+t[2]]);ln([b[0]-t[0],b[1]-t[1],b[2]-t[2]],[b[0]+t[0],b[1]+t[1],b[2]+t[2]]);}
+dim([-30,-31,0],[30,-31,0],[0,1.5,0]);ln([-30,-24,0],[-30,-31,0]);ln([30,-24,0],[30,-31,0]);sp('5 ft (60 in)',0,-36,0);
+dim([-37,-24,0],[-37,24,0],[1.5,0,0]);ln([-30,24,0],[-37,24,0]);ln([-30,-24,0],[-37,-24,0]);sp('4 ft (48 in)',-49,0,0);
+dim([42,-24,-2],[42,-24,2],[0,1.5,0]);sp('Depth 4 in',42,-19,0);
+dim([-32,31,4.5],[32,31,4.5],[0,1.5,0]);sp('Grille 64 in',0,36,4.5);
+dim([38,-26,4.5],[38,26,4.5],[1.5,0,0]);sp('Grille 52 in',50,0,4.5);
+var th=0.75,ph=1.2,tth=0.75,tph=1.2,R=190,drag=false,lx=0,ly=0;
+function place(){cam.position.set(R*Math.sin(ph)*Math.sin(th),R*Math.cos(ph),R*Math.sin(ph)*Math.cos(th));cam.lookAt(0,0,0);}
+function loop(){if(!drag){var d=Math.atan2(Math.sin(tth-th),Math.cos(tth-th));th+=d*0.15;ph+=(tph-ph)*0.15;}place();r.render(sc,cam);requestAnimationFrame(loop);}
+loop();
+window.addEventListener('resize',function(){var w=el.parentElement.clientWidth||380;r.setSize(w,H,false);cam.aspect=w/H;cam.updateProjectionMatrix();});
+el.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId);});
+el.addEventListener('pointermove',function(e){if(!drag)return;th-=(e.clientX-lx)*0.01;ph-=(e.clientY-ly)*0.01;ph=Math.max(0.05,Math.min(3.09,ph));lx=e.clientX;ly=e.clientY;tth=th;tph=ph;});
+el.addEventListener('pointerup',function(){drag=false;});
+el.addEventListener('pointercancel',function(){drag=false;});
+document.querySelectorAll('#views button').forEach(function(b){b.addEventListener('click',function(){tth=parseFloat(b.dataset.t);tph=parseFloat(b.dataset.p);});});
+document.getElementById('tg').addEventListener('change',function(e){gr.visible=e.target.checked;});
+document.getElementById('td').addEventListener('change',function(e){dm.visible=e.target.checked;});
+document.getElementById('zm').addEventListener('input',function(e){R=parseFloat(e.target.value);});
+})();
+</script>
+
+</body></html>

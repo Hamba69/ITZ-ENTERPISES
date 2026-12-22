@@ -3,13 +3,25 @@ import { authorizeAdmin } from '@/lib/auth/admin';
 import { workspaceSchema } from '@/lib/business';
 import { reconcileReceipts } from '@/lib/client-link-server';
 import { createClient as createReceiptClient } from '@/lib/supabase/server';
+import { conditionalReply } from '@/lib/conditional-response';
 export const dynamic = 'force-dynamic';
 function reply(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } });
 }
-export async function GET() {
+export async function GET(request: NextRequest) {
   const access = await authorizeAdmin();
   if (!access.ok) return reply({ error: access.message }, access.status);
+  if (request.headers.has('if-none-match')) {
+    const current = await access.client
+      .from('itz_workspaces')
+      .select('version')
+      .eq('owner_id', access.workspaceOwnerId)
+      .maybeSingle();
+    if (current.error)
+      return reply({ error: 'Cloud workspace unavailable. Check the database connection.' }, 503);
+    const tag = `"workspace-${current.data?.version ?? 0}"`;
+    if (request.headers.get('if-none-match') === tag) return conditionalReply(request, null, tag);
+  }
   const { data, error } = await access.client
     .from('itz_workspaces')
     .select('data,version')
@@ -20,7 +32,11 @@ export async function GET() {
       { error: 'Cloud workspace unavailable. Check the Supabase migration and Data API setup.' },
       503,
     );
-  return reply(data || { data: null, version: 0 });
+  return conditionalReply(
+    request,
+    data || { data: null, version: 0 },
+    `"workspace-${data?.version ?? 0}"`,
+  );
 }
 export async function PUT(request: NextRequest) {
   const origin = request.headers.get('origin');
@@ -58,7 +74,11 @@ export async function PUT(request: NextRequest) {
       error.code === '40001' ? 409 : 503,
     );
   let receiptWarning: string | undefined;
-  try { await reconcileReceipts(await createReceiptClient()); }
-  catch { receiptWarning = 'Workspace saved. Client receipts need synchronisation; use Retry receipt sync in Client link before sharing.'; }
+  try {
+    await reconcileReceipts(await createReceiptClient());
+  } catch {
+    receiptWarning =
+      'Workspace saved. Client receipts need synchronisation; use Retry receipt sync in Client link before sharing.';
+  }
   return reply({ version: data, receiptWarning });
 }

@@ -5,11 +5,17 @@ import { money, totals, type Invoice } from '@/lib/business';
 import type { ClientComment, ClientLink, GalleryMedia } from '@/lib/client-links';
 import { prepareMedia, validateGallery } from '@/lib/project-media';
 import { Modal, Field } from './ui';
+import { announceSharedChange } from '@/lib/shared-refresh';
 type OwnerMedia = GalleryMedia & { gallery_id: string; ready: boolean };
 export type LinkState = {
   links: ClientLink[];
   comments: (ClientComment & { link_id: string })[];
-  galleries: { id: string; title: string; recipient_id: string | null; recipient_snapshot: Invoice['client'] | null }[];
+  galleries: {
+    id: string;
+    title: string;
+    recipient_id: string | null;
+    recipient_snapshot: Invoice['client'] | null;
+  }[];
   media: OwnerMedia[];
 };
 export const emptyLinks: LinkState = { links: [], comments: [], galleries: [], media: [] };
@@ -21,6 +27,7 @@ export async function linkAction(body: object, endpoint = '/api/client-links') {
   });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || 'Action failed');
+  announceSharedChange();
   return data;
 }
 async function upload(path: string, blob: Blob, progress: (n: number) => void) {
@@ -68,7 +75,7 @@ export function ClientLinkDialog({
   useEffect(() => {
     if (link)
       void linkAction({ action: 'read', link: link.id })
-        .then(refresh)
+        .then(() => refresh())
         .catch(() => setMessage('Could not mark comments as read.'));
   }, [link?.id]);
   async function act(body: object, endpoint?: string) {
@@ -276,7 +283,15 @@ export function ClientLinkDialog({
           >
             <option value="">None</option>
             {state.galleries
-              .filter((g) => !g.recipient_id || (g.recipient_id === doc.client.id && g.recipient_snapshot && (Object.keys(doc.client) as (keyof Invoice['client'])[]).every(key => g.recipient_snapshot![key] === doc.client[key])))
+              .filter(
+                (g) =>
+                  !g.recipient_id ||
+                  (g.recipient_id === doc.client.id &&
+                    g.recipient_snapshot &&
+                    (Object.keys(doc.client) as (keyof Invoice['client'])[]).every(
+                      (key) => g.recipient_snapshot![key] === doc.client[key],
+                    )),
+              )
               .map((g) => (
                 <option key={g.id} value={g.id}>
                   {g.title}

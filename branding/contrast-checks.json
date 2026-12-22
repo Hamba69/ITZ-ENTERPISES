@@ -1,0 +1,58 @@
+[
+  {
+    "role": "Primary text",
+    "foreground": "#1B2540",
+    "background": "#FFFFFF",
+    "ratio": 15.16,
+    "minimum": 4.5
+  },
+  {
+    "role": "Secondary text",
+    "foreground": "#526078",
+    "background": "#F4F5F7",
+    "ratio": 5.83,
+    "minimum": 4.5
+  },
+  {
+    "role": "Action",
+    "foreground": "#FFFFFF",
+    "background": "#B9431D",
+    "ratio": 5.41,
+    "minimum": 4.5
+  },
+  {
+    "role": "Sidebar",
+    "foreground": "#FFFFFF",
+    "background": "#010A45",
+    "ratio": 18.57,
+    "minimum": 4.5
+  },
+  {
+    "role": "Royal selection",
+    "foreground": "#FFFFFF",
+    "background": "#0B2384",
+    "ratio": 13.23,
+    "minimum": 4.5
+  },
+  {
+    "role": "Dark highlight",
+    "foreground": "#FFB58C",
+    "background": "#010A45",
+    "ratio": 10.83,
+    "minimum": 4.5
+  },
+  {
+    "role": "Control boundary",
+    "foreground": "#737F95",
+    "background": "#FFFFFF",
+    "ratio": 4.04,
+    "minimum": 3
+  },
+  {
+    "role": "Dark focus",
+    "foreground": "#B3C5FF",
+    "background": "#010A45",
+    "ratio": 10.92,
+    "minimum": 3
+  }
+]
