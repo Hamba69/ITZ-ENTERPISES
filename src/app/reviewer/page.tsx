@@ -59,16 +59,16 @@ export default function ReviewerPage() {
         <section aria-label="Business facts and figures" className="site-metrics">
           {[
             [
-              `At least UGX ${ownerReviewConfirmation.minimumCompletedWorkUgx / 1000000}m`,
-              'Completed work · owner-confirmed minimum',
+              `UGX ${ownerReviewConfirmation.minimumCompletedWorkUgx / 1000000}m`,
+              'Completed work · owner-reported',
             ],
             [
-              `At least ${ownerReviewConfirmation.minimumWorkspaceJobsCompletedPercent}%`,
-              'Of workspace jobs complete · owner confirmation',
+              `${ownerReviewConfirmation.minimumWorkspaceJobsCompletedPercent}%`,
+              'Workspace jobs complete · owner-reported',
             ],
             [
-              (snapshot.figures.currencies[0].recordedPayments / 1000000).toFixed(2) + 'm',
-              'UGX · payments recorded on invoices',
+              reviewerCash(snapshot.figures.currencies[0].recordedPayments),
+              'Payments recorded on invoices',
             ],
             [String(snapshot.records.length), 'Invoice and quotation copies available'],
           ].map(([value, label]) => (
@@ -80,10 +80,11 @@ export default function ReviewerPage() {
         </section>
 
         <p className="site-archive-note">
-          As of {ownerReviewConfirmation.asOf}, the owner confirms a minimum completed-work value
-          of UGX 100 million and that at least 85% of workspace jobs are complete. Payment status
-          varies. These are owner-confirmed figures, not totals calculated from the register below;
-          recorded invoice payments and document values overlap and are not added together.
+          As of {ownerReviewConfirmation.asOf}, the owner reports completed work valued at UGX 100
+          million and 85% of workspace jobs complete. The five documented completed jobs total{' '}
+          {reviewerCash(confirmedJobValue)}. The three workspace invoices record{' '}
+          {reviewerCash(snapshot.figures.currencies[0].recordedPayments)} in payments. These figures
+          cover different records: invoice and quotation values overlap, so each is shown separately.
         </p>
 
         <section className="site-section" aria-labelledby="financial-records-heading">
@@ -205,9 +206,9 @@ export default function ReviewerPage() {
               <span className="site-kicker">Completed work</span>
               <h3>From quotation to delivery</h3>
               <p>
-                The owner confirms that at least 85% of workspace jobs are complete and that payment
-                status varies. The five examples below are separately confirmed as paid and complete,
-                with their original scopes and supporting commercial documents.
+                The owner reports that 85% of workspace jobs are complete. The five examples below
+                are confirmed as paid and complete, with their original scopes and supporting
+                commercial documents.
               </p>
             </article>
             <article className="site-evidence">

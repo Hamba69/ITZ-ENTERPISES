@@ -36,8 +36,9 @@ export function ReviewerRegister() {
         <p>
           {snapshot.figures.documents} workspace documents and{' '}
           {records.length - snapshot.figures.documents} historical quotations. Reviewer copies
-          retain the financial scope and omit private client and banking details. The owner has
-          confirmed the supplied documents; individual payment status varies.
+          retain the financial scope and omit private client and banking details. The three workspace
+          invoices record {reviewerCash(snapshot.figures.currencies[0].recordedPayments)} in
+          payments; each document&apos;s recorded status appears in the register.
         </p>
       </div>
       <div className="site-register-controls">

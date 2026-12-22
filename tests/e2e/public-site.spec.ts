@@ -193,12 +193,22 @@ test('material theme persists and archive photographs support keyboard navigatio
   await expect(first).toBeFocused();
 });
 
-test('reviewer keeps owner confirmation separate from recorded figures', async ({ page }) => {
+test('reviewer states owner figures directly and keeps records separate', async ({ page }) => {
   await page.goto('/reviewer');
-  await expect(page.getByLabel('Business facts and figures')).toContainText('At least UGX 100m');
-  await expect(page.getByLabel('Business facts and figures')).toContainText('At least 85%');
-  await expect(page.getByLabel('Business facts and figures')).toContainText('15.20m');
-  await expect(page.getByText('Payment status varies.', { exact: false }).first()).toBeVisible();
+  const metrics = page.getByLabel('Business facts and figures');
+  await expect(metrics).toContainText('UGX 100m');
+  await expect(metrics).toContainText('85%');
+  await expect(metrics).toContainText('UGX 15,199,720');
+  await expect(metrics).not.toContainText(/at least|minimum/i);
+  await expect(page.locator('.site-archive-note').first()).toContainText(
+    'The five documented completed jobs total UGX 30,637,920.',
+  );
+  await expect(page.locator('.site-archive-note').first()).toContainText(
+    'The three workspace invoices record UGX 15,199,720 in payments.',
+  );
+  await expect(page.locator('.site-archive-note').first()).not.toContainText(
+    /at least|minimum|varies/i,
+  );
   await expect(page.getByRole('region', { name: 'Financial figures and definitions' })).toContainText('UGX 30,637,920');
   await expect(page.getByRole('region', { name: 'Financial figures and definitions' })).toContainText('UGX 55,008,720');
 });
