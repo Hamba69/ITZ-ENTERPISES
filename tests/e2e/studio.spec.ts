@@ -244,7 +244,7 @@ test('responsive navigation, template selection and modal keyboard dismissal', a
   );
   await page.getByRole('button', { name: 'Open navigation' }).click();
   await page.getByRole('button', { name: 'Templates', exact: true }).click();
-  await page.getByRole('button', { name: /03 \/ Editorial/ }).click();
+  await page.getByRole('button', { name: /Editorial/ }).click();
   await page.getByRole('button', { name: 'Preview', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
@@ -458,7 +458,8 @@ test('cloud failure blocks editing and retry recovers without local fallback', a
   );
   await page.goto('/admin');
   await expect(page.locator('.auth-message')).toContainText('Cloud workspace unavailable.');
-  await page.getByRole('button', { name: 'Close dialog' }).click();
+  await expect(page.getByRole('button', { name: 'Close dialog' })).toHaveCount(0);
+  await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeVisible();
   expect(await page.locator('.main-shell').evaluate((e) => e.hasAttribute('inert'))).toBe(true);
   await mockCloud(page);

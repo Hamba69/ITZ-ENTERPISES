@@ -54,9 +54,11 @@ export function DocumentEditor({
     setDirty(true);
   };
   const close = () => {
+    if (busy) return;
     if (!dirty || window.confirm('Discard unsaved document changes?')) onClose();
   };
   const save = async (issue: boolean) => {
+    if (busy) return;
     const next = {
       ...doc,
       status: isIssued ? ('issued' as const) : issue ? ('issued' as const) : ('draft' as const),
@@ -92,7 +94,7 @@ export function DocumentEditor({
   return (
     <div className="editor-page">
       <div className="editor-toolbar">
-        <button className="button ghost" onClick={close}>
+        <button className="button ghost" onClick={close} disabled={busy}>
           <ArrowLeft size={17} />
           Back
         </button>
@@ -127,7 +129,7 @@ export function DocumentEditor({
         </div>
       </div>
       <div className="editor-layout">
-        <div className="editor-form">
+        <fieldset className="editor-form" disabled={busy}>
           <div className="editor-intro">
             <span className="eyebrow">MAKE IT OFFICIAL</span>
             <h1>
@@ -851,7 +853,7 @@ export function DocumentEditor({
               </button>
             </section>
           )}
-        </div>
+        </fieldset>
         <aside className="live-preview">
           <div className="preview-label">
             <span>

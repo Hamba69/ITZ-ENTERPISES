@@ -407,14 +407,15 @@ export function Studio() {
   }, [notice]);
   useEffect(() => {
     const fn = (e: BeforeUnloadEvent) => {
-      if (editor) {
+      if (protectEdits || saving) {
         e.preventDefault();
       }
     };
     window.addEventListener('beforeunload', fn);
     return () => window.removeEventListener('beforeunload', fn);
-  }, [editor]);
+  }, [protectEdits, saving]);
   const go = (p: Page) => {
+    if (savingRef.current) return;
     if (editor && !window.confirm('Leave the editor and discard unsaved changes?')) return;
     if (
       p !== page &&
@@ -579,8 +580,13 @@ export function Studio() {
       setSaving(false);
     }
   }
-  const start = (kind: Invoice['kind'] = 'invoice', template?: Invoice['template']) =>
+  const start = (kind: Invoice['kind'] = 'invoice', template?: Invoice['template']) => {
+    if (savingRef.current) return;
+    if (companyDirty && !window.confirm('Leave settings and discard unsaved business details?')) return;
+    if (labDirty && !window.confirm('Leave Client Lab and discard unsaved design changes?')) return;
+    setCompanyDirty(false);
     setEditor({ ...newDocument(w, kind), ...(template ? { template } : {}) });
+  };
   async function saveDocument(d: Invoice) {
     const existing = w.documents.find((x) => x.id === d.id);
     const savedDocument = existing ? auditDocumentChange(existing, d, user || 'Administrator') : d;
@@ -603,6 +609,7 @@ export function Studio() {
       issueDate: today(),
       dueDate: addDays(today(), 30),
       payments: [],
+      auditTrail: [],
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     });
@@ -793,7 +800,7 @@ export function Studio() {
     );
   return (
     <div className={'app-shell ' + (sidebarCollapsed ? 'sidebar-collapsed' : '')}>
-      <aside className={'sidebar ' + (mobile ? 'open' : '')} inert={!cloudLoaded || authOpen}>
+      <aside className={'sidebar ' + (mobile ? 'open' : '')} inert={!cloudLoaded || authOpen || saving}>
         <a
           href="#"
           className="brand-link"
@@ -914,7 +921,7 @@ export function Studio() {
         />
       )}
       <div className="main-shell" inert={!cloudLoaded || authOpen}>
-        <header className="topbar">
+        <header className="topbar" inert={saving}>
           <div className="breadcrumb">
             <button
               className="icon-button sidebar-toggle"
@@ -1945,11 +1952,12 @@ export function Studio() {
           wide
           title={`${selectedDoc.number} · ${selectedDoc.client.name}`}
           onClose={() => {
+            if (savingRef.current) return;
             setSelected(null);
             setPayment(false);
           }}
         >
-          <div className="document-actions">
+          <div className="document-actions" inert={saving}>
             <span
               title={
                 !cloudLoaded
@@ -2054,6 +2062,7 @@ export function Studio() {
                   setPayment(false);
               }}
             >
+              <fieldset className="form-fields" disabled={saving}>
               <h3>Record a received payment</h3>
               <div className="form-grid">
                 <Field label={`Amount (${selectedDoc.currency})`}>
@@ -2089,6 +2098,7 @@ export function Studio() {
               <p className="muted small-text">
                 This records money already received; it does not charge the client.
               </p>
+              </fieldset>
             </form>
           )}
           <div className="full-preview print-area">

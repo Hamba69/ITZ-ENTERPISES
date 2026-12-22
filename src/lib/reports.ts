@@ -237,7 +237,7 @@ export function buildReport(workspace: Workspace, options: ReportOptions) {
       project: d.project,
       issueDate: d.issueDate,
       dueDate: d.dueDate,
-      ...totals(d),
+      ...totals({ ...d, payments: d.payments.filter((p) => p.date <= to) }),
       notes: d.notes,
       measurements: d.measurementPosition === 'hidden' ? [] : d.measurements,
     })),

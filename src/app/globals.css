@@ -1700,7 +1700,7 @@ small {
 .settings-form {
   padding: 28px;
 }
-.settings-form > p {
+.settings-form .form-fields > p {
   font-size: 12px;
   margin: 8px 0 26px;
 }
@@ -1953,6 +1953,8 @@ small {
   min-height: calc(100vh - 150px);
 }
 .editor-form {
+  border: 0;
+  min-width: 0;
   background: #fff;
   width: 100%;
   max-width: 1120px;
@@ -2517,10 +2519,17 @@ small {
 .payment-form h3 {
   margin-bottom: 22px;
 }
-.payment-form > p {
+.payment-form .form-fields > p {
   margin-top: 12px;
 }
 /* Shared invoice paper */
+.form-fields {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
 .document {
   --doc-color: #0a4d8c;
   background: #fff;

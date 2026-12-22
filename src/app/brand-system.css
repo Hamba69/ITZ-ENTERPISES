@@ -1714,6 +1714,40 @@ body {
 }
 
 /* Responsive adjustments */
+.app-shell .chart-legend {
+  flex-wrap: wrap;
+}
+
+.app-shell .chart-data {
+  overflow-x: auto;
+}
+
+.app-shell .stat > strong {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 400px) {
+  .app-shell .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1180px) {
+  .app-shell .topbar {
+    height: auto;
+    min-height: 68px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 12px;
+  }
+
+  .app-shell .topbar-right {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 1100px) {
   .app-shell .main-shell,
   .app-shell .sidebar {
@@ -1740,8 +1774,32 @@ body {
 }
 
 @media (max-width: 760px) {
+  .app-shell .main-shell,
+  .app-shell.sidebar-collapsed .main-shell {
+    margin-left: 0;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar {
+    width: 262px;
+    padding-inline: 24px;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar-bottom > button {
+    font-size: 12px;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar-bottom > .button.sidebar-site-link {
+    display: flex;
+  }
+
   .sidebar {
     padding-top: 22px;
+    visibility: hidden;
+    overflow-y: auto;
+  }
+
+  .sidebar.open {
+    visibility: visible;
   }
 
   .topbar {

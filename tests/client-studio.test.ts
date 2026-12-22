@@ -87,6 +87,31 @@ function workspace(): Workspace {
   ];
   return w;
 }
+
+test('report document totals exclude later payments but retain payments before the period', () => {
+  const w = emptyWorkspace();
+  const d = invoice('cutoff', 'a', 'GBP');
+  d.issueDate = '2026-10-01';
+  d.items[0].price = 100;
+  d.payments = [
+    { id: 'before', date: '2026-10-01', amount: 20, method: 'Cash', reference: '' },
+    { id: 'on-cutoff', date: '2026-10-31', amount: 30, method: 'Cash', reference: '' },
+    { id: 'after', date: '2026-11-01', amount: 50, method: 'Cash', reference: '' },
+  ];
+  w.documents = [d];
+  const all = buildReport(w, { currency: 'GBP', to: '2026-10-31' });
+  expectCutoff(all);
+  const period = buildReport(w, { currency: 'GBP', from: '2026-10-15', to: '2026-10-31' });
+  assert.equal(period.summary.received, 30);
+  assert.equal(period.balances[0].paid, 50);
+  assert.equal(period.summary.outstanding, 50);
+  function expectCutoff(report: ReturnType<typeof buildReport>) {
+    assert.equal(report.documents[0].paid, 50);
+    assert.equal(report.documents[0].balance, 50);
+    assert.equal(report.balances[0].paid, report.documents[0].paid);
+    assert.equal(report.balances[0].balance, report.documents[0].balance);
+  }
+});
 test('requested profiles are name-only, preserve existing records and add idempotently', () => {
   const w = emptyWorkspace(),
     candidates = profileCandidates(w).candidates;

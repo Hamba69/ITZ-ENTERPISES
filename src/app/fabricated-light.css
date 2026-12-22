@@ -618,7 +618,7 @@ html .public-site .site-menu-toggle {
   border-radius: 7px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   html .public-site .site-nav {
     background-color: var(--material-panel);
     border: 1px solid var(--material-line);

@@ -152,7 +152,7 @@ export function ProjectGallery({
           return (
             <button key={c} aria-pressed={filter === c} onClick={() => setFilter(c)}>
               {c}
-              <span className="site-filter-count">{count}</span>
+              <span className="site-filter-count" aria-hidden="true">{count}</span>
             </button>
           );
         })}

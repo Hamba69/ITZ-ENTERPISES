@@ -1528,7 +1528,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .site-header {
     flex-wrap: wrap;
     padding-block: 14px;
