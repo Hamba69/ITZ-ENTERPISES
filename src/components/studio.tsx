@@ -58,6 +58,7 @@ import {
 } from '@/lib/business';
 import { createClient } from '@/lib/supabase/client';
 import { Brand, Empty, Field, Modal, SectionTitle, Stat } from './ui';
+import { ThemeSwitcher } from './theme-switcher';
 import { DocumentView } from './document-view';
 import { ClientLinkDialog, emptyLinks, linkAction, type LinkState } from './client-link-manager';
 import { DocumentEditor } from './document-editor';
@@ -894,6 +895,7 @@ export function Studio() {
             <strong>{editor ? 'Document studio' : page}</strong>
           </div>
           <div className="topbar-right">
+            <ThemeSwitcher />
             <span className="storage-state">
               <span />
               {saving
@@ -1534,7 +1536,7 @@ export function Studio() {
                   description="Considered layouts for every kind of project. All unmistakably ITZ."
                 />
                 <div className="template-gallery">
-                  {templates.map((t, i) => (
+                  {templates.map((t) => (
                     <button
                       className="gallery-card"
                       key={t.id}
@@ -1542,6 +1544,7 @@ export function Studio() {
                     >
                       <div
                         className={'gallery-preview mini-' + t.id}
+                        aria-hidden="true"
                         style={{ '--template-color': t.color } as React.CSSProperties}
                       >
                         <div className="gallery-page">
@@ -1588,7 +1591,7 @@ export function Studio() {
                       </div>
                       <div className="gallery-caption">
                         <span>
-                          0{i + 1} / {t.name}
+                          {t.name}
                         </span>
                         <ArrowUpRight size={20} />
                       </div>

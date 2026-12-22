@@ -170,3 +170,64 @@ test('private source register exports completion evidence and posts a paid job o
     .toBe(true);
   await page.screenshot({ path: 'test-results/source-library-mobile.png', fullPage: true });
 });
+
+test('material theme persists and archive photographs support keyboard navigation', async ({ page }) => {
+  await page.goto('/');
+  const theme = page.getByLabel('Colour theme');
+  for (const choice of ['forge', 'cobalt', 'patina']) {
+    await theme.selectOption(choice);
+    await expect(page.locator('html')).toHaveAttribute('data-material-theme', choice);
+  }
+  await page.reload();
+  await expect(theme).toHaveValue('patina');
+  const first = page.locator('.site-archive-tile').first();
+  await first.click();
+  const dialog = page.getByRole('dialog', { name: 'Workshop photograph' });
+  await expect(dialog).toBeVisible();
+  const caption = dialog.locator('.site-photo-controls p');
+  const before = await caption.innerText();
+  await page.keyboard.press('ArrowRight');
+  await expect(caption).not.toHaveText(before);
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(first).toBeFocused();
+});
+
+test('reviewer keeps owner confirmation separate from recorded figures', async ({ page }) => {
+  await page.goto('/reviewer');
+  await expect(page.getByLabel('Business facts and figures')).toContainText('At least UGX 100m');
+  await expect(page.getByLabel('Business facts and figures')).toContainText('At least 85%');
+  await expect(page.getByLabel('Business facts and figures')).toContainText('15.20m');
+  await expect(page.getByText('Payment status varies.', { exact: false }).first()).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Financial figures and definitions' })).toContainText('UGX 30,637,920');
+  await expect(page.getByRole('region', { name: 'Financial figures and definitions' })).toContainText('UGX 55,008,720');
+});
+
+test('reviewer cards, notes and controls remain legible across themes and screen sizes', async ({ page }) => {
+  const luminance = (colour: string) => {
+    const components = colour.match(/[\d.]+/g)!.slice(0, 3).map(Number).map((v) => {
+      const n = v / 255;
+      return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+    });
+    return components[0] * 0.2126 + components[1] * 0.7152 + components[2] * 0.0722;
+  };
+  for (const width of [375, 1365]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto('/reviewer');
+    if (width < 900) await page.getByRole('button', { name: 'Open menu' }).click();
+    for (const theme of ['forge', 'cobalt', 'patina']) {
+      await page.getByLabel('Colour theme').selectOption(theme);
+      for (const selector of ['.site-evidence h3', '.site-evidence p', '.site-evidence-amount', '.site-note', '.site-register-controls input']) {
+        const colours = await page.locator(selector).first().evaluate((el, selector) => {
+          const style = getComputedStyle(el);
+          const surface = selector === '.site-evidence h3' || selector === '.site-evidence p' || selector === '.site-evidence-amount'
+            ? el.closest('.site-evidence')!
+            : el;
+          return { foreground: style.color, background: getComputedStyle(surface).backgroundColor };
+        }, selector);
+        const a = luminance(colours.foreground), b = luminance(colours.background);
+        expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), `${theme} ${width} ${selector}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  }
+});

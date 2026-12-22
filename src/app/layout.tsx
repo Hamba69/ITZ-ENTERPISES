@@ -5,6 +5,7 @@ import '@fontsource/work-sans/600.css';
 import '@fontsource/work-sans/700.css';
 import './globals.css';
 import './brand-system.css';
+import './fabricated-light.css';
 export const metadata: Metadata = {
   manifest: '/brand/manifest.webmanifest',
   icons: {

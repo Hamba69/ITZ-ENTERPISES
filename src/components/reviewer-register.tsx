@@ -36,7 +36,8 @@ export function ReviewerRegister() {
         <p>
           {snapshot.figures.documents} workspace documents and{' '}
           {records.length - snapshot.figures.documents} historical quotations. Reviewer copies
-          retain the financial scope and omit private client and banking details.
+          retain the financial scope and omit private client and banking details. The owner has
+          confirmed the supplied documents; individual payment status varies.
         </p>
       </div>
       <div className="site-register-controls">

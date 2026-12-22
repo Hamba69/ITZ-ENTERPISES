@@ -9,6 +9,12 @@ export function WorkshopGallery() {
   const dialog = useRef<HTMLDialogElement>(null),
     trigger = useRef<HTMLButtonElement | null>(null);
   const filtered = images.filter((i) => category === 'All photographs' || i.category === category);
+  const touchStart = useRef<number | null>(null);
+  const movePhoto = (direction: number) => {
+    if (!selected || !filtered.length) return;
+    const index = filtered.findIndex((item) => item.id === selected.id);
+    setSelected(filtered[(index + direction + filtered.length) % filtered.length]);
+  };
   const visible = expanded ? filtered : filtered.slice(0, 8);
   useEffect(() => {
     if (selected) dialog.current?.showModal();
@@ -77,6 +83,18 @@ export function WorkshopGallery() {
         className="site-photo-dialog"
         aria-label="Workshop photograph"
         onCancel={() => setSelected(null)}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowRight') { event.preventDefault(); movePhoto(1); }
+          if (event.key === 'ArrowLeft') { event.preventDefault(); movePhoto(-1); }
+        }}
+        onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }}
+        onTouchEnd={(event) => {
+          const end = event.changedTouches[0]?.clientX;
+          if (touchStart.current !== null && end !== undefined && Math.abs(end - touchStart.current) > 60) {
+            movePhoto(end < touchStart.current ? 1 : -1);
+          }
+          touchStart.current = null;
+        }}
       >
         <button className="site-button secondary" onClick={() => setSelected(null)}>
           Close photograph
@@ -90,7 +108,11 @@ export function WorkshopGallery() {
               height={selected.height}
               sizes="90vw"
             />
-            <p>{selected.title}</p>
+            <div className="site-photo-controls" aria-label="Photograph controls">
+              <button type="button" onClick={() => movePhoto(-1)}>Previous photograph</button>
+              <p aria-live="polite">{selected.title} <small>({filtered.findIndex((item) => item.id === selected.id) + 1} of {filtered.length})</small></p>
+              <button type="button" onClick={() => movePhoto(1)}>Next photograph</button>
+            </div>
             <small>{selected.category} · Supplied workshop archive</small>
           </>
         )}

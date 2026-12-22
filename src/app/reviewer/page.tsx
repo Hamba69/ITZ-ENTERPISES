@@ -3,7 +3,12 @@ import { Fragment } from 'react';
 import Image from 'next/image';
 import { SiteHeader, SiteFooter } from '@/components/public-site';
 import snapshot from '@/data/reviewer-snapshot.json';
-import { completedJobFigures, confirmedJobValue, reviewerCash } from '@/lib/reviewer-records';
+import {
+  completedJobFigures,
+  confirmedJobValue,
+  ownerReviewConfirmation,
+  reviewerCash,
+} from '@/lib/reviewer-records';
 import { ReviewerRegister } from '@/components/reviewer-register';
 
 export const metadata: Metadata = {
@@ -43,14 +48,17 @@ export default function ReviewerPage() {
         <section aria-label="Business facts and figures" className="site-metrics">
           {[
             [
-              (confirmedJobValue / 1000000).toFixed(2) + 'm',
-              'UGX · five owner-confirmed completed jobs',
+              `At least UGX ${ownerReviewConfirmation.minimumCompletedWorkUgx / 1000000}m`,
+              'Completed work · owner-confirmed minimum',
+            ],
+            [
+              `At least ${ownerReviewConfirmation.minimumWorkspaceJobsCompletedPercent}%`,
+              'Of workspace jobs complete · owner confirmation',
             ],
             [
               (snapshot.figures.currencies[0].recordedPayments / 1000000).toFixed(2) + 'm',
               'UGX · payments recorded on invoices',
             ],
-            [String(snapshot.figures.quotations), 'Quotations in the workspace'],
             [String(snapshot.records.length), 'Invoice and quotation copies available'],
           ].map(([value, label]) => (
             <div className="site-metric" key={label}>
@@ -60,8 +68,10 @@ export default function ReviewerPage() {
           ))}
         </section>
         <p className="site-archive-note">
-          Snapshot: 22 December 2026. Completed-job values are owner-confirmed. Recorded invoice
-          payments cover three of those jobs, so these values overlap and are not added together.
+          As of {ownerReviewConfirmation.asOf}, the owner confirms a minimum completed-work value
+          of UGX 100 million and that at least 85% of workspace jobs are complete. Payment status
+          varies. These are owner-confirmed figures, not totals calculated from the register below;
+          recorded invoice payments and document values overlap and are not added together.
         </p>
         <section className="site-section" aria-labelledby="financial-records-heading">
           <div className="site-heading">
@@ -91,7 +101,7 @@ export default function ReviewerPage() {
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Five completed-job values</th>
+                  <th scope="row">Five documented completed-job examples</th>
                   <td className="site-number">{reviewerCash(confirmedJobValue)}</td>
                   <td>
                     Five supplied quotation jobs; completion and full payment confirmed by the
@@ -175,9 +185,9 @@ export default function ReviewerPage() {
               <span className="site-kicker">Completed work</span>
               <h3>From quotation to delivery</h3>
               <p>
-                The owner confirms that the five supplied quotation jobs are paid and complete. Each
-                is organised into a project record with its original scope and supporting commercial
-                document.
+                The owner confirms that at least 85% of workspace jobs are complete and that payment
+                status varies. The five examples below are separately confirmed as paid and complete,
+                with their original scopes and supporting commercial documents.
               </p>
             </article>
             <article className="site-evidence">
@@ -197,8 +207,8 @@ export default function ReviewerPage() {
               <h2>From brief to built.</h2>
             </div>
             <p>
-              Five completed and paid jobs, confirmed by the business owner and organised from the
-              supplied commercial records.
+              Five examples confirmed as completed and paid by the business owner, organised from
+              the supplied commercial records. They are a subset of the wider completed work.
             </p>
           </div>
           <div className="site-evidence-grid">

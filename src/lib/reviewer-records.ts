@@ -156,6 +156,13 @@ export const completedJobFigures = [
   },
 ] as const;
 export const confirmedJobValue = completedJobFigures.reduce((sum, job) => sum + job.amount, 0);
+// Owner attestation, recorded separately from the document-derived snapshot.
+// It does not establish payment status for individual jobs or an exact job count.
+export const ownerReviewConfirmation = {
+  asOf: '2026-12-22',
+  minimumCompletedWorkUgx: 100_000_000,
+  minimumWorkspaceJobsCompletedPercent: 85,
+} as const;
 export function reviewerCash(amount: number, currency = 'UGX') {
   return `${currency} ${amount.toLocaleString('en-GB', { minimumFractionDigits: currency === 'UGX' ? 0 : 2, maximumFractionDigits: currency === 'UGX' ? 0 : 2 })}`;
 }

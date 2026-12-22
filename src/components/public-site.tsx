@@ -6,6 +6,7 @@ import { Menu, X, Phone, Mail, MapPin, Ruler, Hammer, Layers, ShieldCheck } from
 import { portfolio } from '@/lib/portfolio-content';
 import './public-site.css';
 import { WorkshopGallery } from './workshop-gallery';
+import { ThemeSwitcher } from './theme-switcher';
 
 export function SiteHeader({ reviewer = false }: { reviewer?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -49,6 +50,7 @@ export function SiteHeader({ reviewer = false }: { reviewer?: boolean }) {
         <Link href="/reviewer" aria-current={reviewer ? 'page' : undefined}>
           Investor overview
         </Link>
+        <ThemeSwitcher />
         <Link className="site-admin-link" href="/admin">
           Business studio
         </Link>

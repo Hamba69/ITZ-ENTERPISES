@@ -6,6 +6,7 @@ import {
   projectReviewerRecords,
   reviewerFigures,
   confirmedJobValue,
+  ownerReviewConfirmation,
   type ReviewerRecord,
 } from '../src/lib/reviewer-records';
 import snapshot from '../src/data/reviewer-snapshot.json';
@@ -67,6 +68,11 @@ test('reviewer snapshot reconciles all current documents without adding quotatio
   assert.equal(f.quotations, 17);
   assert.equal(snapshot.records.length, 22);
   assert.equal(confirmedJobValue, 30637920);
+  assert.deepEqual(ownerReviewConfirmation, {
+    asOf: '2026-12-22',
+    minimumCompletedWorkUgx: 100_000_000,
+    minimumWorkspaceJobsCompletedPercent: 85,
+  });
   assert.deepEqual(f.currencies[0], {
     currency: 'UGX',
     invoiceValue: 15199720,
