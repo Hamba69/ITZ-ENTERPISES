@@ -1,0 +1,132 @@
+[
+  {
+    "name": "emblem-mono-black",
+    "source": "branding/source-kit/assets/logo/emblem-mono-black.png",
+    "png": "/brand/logo/emblem-mono-black.png",
+    "webp": "/brand/logo/emblem-mono-black.webp",
+    "width": 1760,
+    "height": 914,
+    "sha256": "d14446a8aacd9bd6d329ccb6dcc5571189f08295131901060732c3c3c711dad6",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  },
+  {
+    "name": "emblem-mono-navy",
+    "source": "branding/source-kit/assets/logo/emblem-mono-navy.png",
+    "png": "/brand/logo/emblem-mono-navy.png",
+    "webp": "/brand/logo/emblem-mono-navy.webp",
+    "width": 1760,
+    "height": 914,
+    "sha256": "acb9a7946f7d1c13b05951095a1f7efe23bcb7a76093a7e0e35292fbaf05fb84",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  },
+  {
+    "name": "emblem",
+    "source": "branding/source-kit/assets/logo/emblem.png",
+    "png": "/brand/logo/emblem.png",
+    "webp": "/brand/logo/emblem.webp",
+    "width": 1760,
+    "height": 914,
+    "sha256": "9c41184739a6789dd391e2d8569a47405364c4b0b692f66aca9955fb441f8ef8",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  },
+  {
+    "name": "favicon-32",
+    "source": "branding/source-kit/assets/logo/favicon-32.png",
+    "png": "/brand/logo/favicon-32.png",
+    "webp": "/brand/logo/favicon-32.webp",
+    "width": 32,
+    "height": 32,
+    "sha256": "5564f74aeac916d750d23b07c9fd2d7b049b86cfc21d2576fbeef055dca8e25e",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  },
+  {
+    "name": "helmet",
+    "source": "branding/source-kit/assets/logo/helmet.png",
+    "png": "/brand/logo/helmet.png",
+    "webp": "/brand/logo/helmet.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "44fd616077dedff63350a08b170d2f7faa3804d938ad5fc74750abcbf735775c",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  },
+  {
+    "name": "horizontal",
+    "source": "branding/source-kit/assets/logo/horizontal.png",
+    "png": "/brand/logo/horizontal.png",
+    "webp": "/brand/logo/horizontal.webp",
+    "width": 1875,
+    "height": 360,
+    "sha256": "bed973e7f67b617bc24729831b33c09f6963d2e4cd5412d513c2514a1f2ec668",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  },
+  {
+    "name": "icon-180",
+    "source": "branding/source-kit/assets/logo/icon-180.png",
+    "png": "/brand/logo/icon-180.png",
+    "webp": "/brand/logo/icon-180.webp",
+    "width": 180,
+    "height": 180,
+    "sha256": "88d8d7a881f84a63a1fa3d508d2c4871882f81543e22cb3718fb3343f6fe4b9f",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  },
+  {
+    "name": "icon-512",
+    "source": "branding/source-kit/assets/logo/icon-512.png",
+    "png": "/brand/logo/icon-512.png",
+    "webp": "/brand/logo/icon-512.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "44fd616077dedff63350a08b170d2f7faa3804d938ad5fc74750abcbf735775c",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  },
+  {
+    "name": "lockup-transparent",
+    "source": "branding/source-kit/assets/logo/lockup-transparent.png",
+    "png": "/brand/logo/lockup-transparent.png",
+    "webp": "/brand/logo/lockup-transparent.webp",
+    "width": 1766,
+    "height": 1192,
+    "sha256": "5ac766efa6436f930be22f11f78d49bf26518f120d2b17ed78b4867b2782c068",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  },
+  {
+    "name": "master-original",
+    "source": "branding/source-kit/assets/logo/master-original.png",
+    "png": "/brand/logo/master-original.png",
+    "webp": "/brand/logo/master-original.webp",
+    "width": 1024,
+    "height": 1024,
+    "sha256": "02dfea8870c1a678643954919f10b8f3b1397372c713037bde1d960b9a0be21b",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  },
+  {
+    "name": "wordmark-navy",
+    "source": "branding/source-kit/assets/logo/wordmark-navy.png",
+    "png": "/brand/logo/wordmark-navy.png",
+    "webp": "/brand/logo/wordmark-navy.webp",
+    "width": 1758,
+    "height": 200,
+    "sha256": "f1740361c69780e6bd0b359f17f76a6e5fdb1dfedfa2a4ceaf53570ca5558b01",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  },
+  {
+    "name": "wordmark-white",
+    "source": "branding/source-kit/assets/logo/wordmark-white.png",
+    "png": "/brand/logo/wordmark-white.png",
+    "webp": "/brand/logo/wordmark-white.webp",
+    "width": 1758,
+    "height": 200,
+    "sha256": "601c4412fb2476107af6ff9ae5648b19b3593a660a26d8220d031d4dbe16f232",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  },
+  {
+    "name": "wordmark",
+    "source": "branding/source-kit/assets/logo/wordmark.png",
+    "png": "/brand/logo/wordmark.png",
+    "webp": "/brand/logo/wordmark.webp",
+    "width": 1758,
+    "height": 200,
+    "sha256": "7699cdf8d242f42af4458452876c311daa63ba49a94308a1cedfa84e3be3ab9c",
+    "treatment": "Original supplied pixels; lossless WebP derivative"
+  }
+]

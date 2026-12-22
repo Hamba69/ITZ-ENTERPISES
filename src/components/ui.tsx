@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useId, type ReactNode } from 'react';
-import { X, ArrowUpRight, FileText } from 'lucide-react';
+import { X, FileText } from 'lucide-react';
 export function Brand({
   compact = false,
   showStudioLabel = true,
@@ -10,13 +10,16 @@ export function Brand({
 }) {
   return (
     <div className="brand">
-      <div className="brand-mark">
-        ITZ
-        <span />
-      </div>
+      <img
+        className={showStudioLabel ? 'brand-helmet' : 'brand-print-emblem'}
+        src={showStudioLabel ? '/brand/logo/helmet.webp' : '/brand/logo/emblem-mono-navy.webp'}
+        width={showStudioLabel ? 44 : 74}
+        height={showStudioLabel ? 44 : 38}
+        alt={compact ? 'ITZ Engineering' : ''}
+      />
       {!compact && (
         <div>
-          <strong>ENGINEERING</strong>
+          <strong>ITZ ENGINEERING</strong>
           {showStudioLabel && <small>BUSINESS STUDIO</small>}
         </div>
       )}
@@ -141,10 +144,7 @@ export function Stat({
 }) {
   return (
     <div className={'stat ' + (accent ? 'accent' : '')}>
-      <div className="stat-label">
-        {label}
-        <ArrowUpRight size={17} />
-      </div>
+      <div className="stat-label">{label}</div>
       <strong>{value}</strong>
       <small>{detail}</small>
     </div>

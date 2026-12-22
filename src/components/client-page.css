@@ -134,7 +134,7 @@
 }
 .client-page button.cp-primary {
   background: var(--orange);
-  color: #0b223b;
+  color: #fff;
   border-color: var(--orange);
 }
 .client-page :focus-visible {
@@ -171,6 +171,16 @@
   .client-page .document-parties,
   .client-page .document-footer {
     color: #526575;
+  }
+  .client-page .document .doc-label,
+  .client-page .document-parties dt,
+  .client-page .document-items .row-index,
+  .client-page .document-totals > div:not(.total):not(.balance),
+  .client-page .document .footer-rule {
+    color: #526575;
+  }
+  .client-page .attachment-panel small:not(.document small) {
+    color: #40596c;
   }
 }
 .client-page .document table {

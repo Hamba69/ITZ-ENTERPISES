@@ -43,6 +43,37 @@ try {
     process.exit(1);
   }
 
+  // Changing claims alone can hide historical rows belonging to the other account.
+  // Inspect every former shared owner before changing either administrator.
+  const previousOwners = new Set(
+    [
+      technicalUser.id,
+      businessUser.app_metadata?.itz_workspace_owner_id,
+      technicalUser.app_metadata?.itz_workspace_owner_id,
+    ].filter((id) => typeof id === 'string' && id !== businessUser.id),
+  );
+  for (const owner of previousOwners) {
+    for (const table of [
+      'itz_workspaces',
+      'itz_shared_workspaces',
+      'itz_client_links',
+      'itz_galleries',
+      'itz_lab_designs',
+    ]) {
+      const response = await fetch(
+        `${baseUrl}/rest/v1/${table}?owner_id=eq.${encodeURIComponent(owner)}&select=owner_id&limit=1`,
+        { headers },
+      );
+      if (response.status === 404 && table !== 'itz_workspaces') continue;
+      if (!response.ok) throw new Error('Historical ownership preflight unavailable.');
+      const records = await response.json();
+      if (records.length)
+        throw new Error(
+          'Historical records use a different owner. Reconcile those records before changing shared access. No account mapping was changed.',
+        );
+    }
+  }
+
   for (const user of [businessUser, technicalUser]) {
     const response = await fetch(`${usersUrl}/${encodeURIComponent(user.id)}`, {
       method: 'PUT',
@@ -68,8 +99,12 @@ try {
     ),
   );
   if (!verified) throw new Error('Shared-admin metadata verification failed.');
-  console.log('Shared workspace access configured for both admins. Sign out and sign back in to refresh sessions.');
+  console.log(
+    'Shared workspace access configured for both admins. Sign out and sign back in to refresh sessions.',
+  );
 } catch {
-  console.error('Shared-admin setup failed. No credential values were logged.');
+  console.error(
+    'Shared-admin setup stopped. Check the shared-workspace audit and reconcile any historical ownership before retrying. No credential values were logged.',
+  );
   process.exitCode = 1;
 }

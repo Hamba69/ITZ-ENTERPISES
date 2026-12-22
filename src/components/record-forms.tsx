@@ -214,15 +214,18 @@ export function RecordModal({
 export function CompanyForm({
   company,
   onSave,
+  onDirtyChange,
 }: {
   company: Company;
   onSave: (c: Company) => Promise<boolean>;
+  onDirtyChange?: (dirty: boolean) => void;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   return (
     <form
       className="panel settings-form"
+      onChange={() => onDirtyChange?.(true)}
       onSubmit={async (e) => {
         e.preventDefault();
         const p = companySchema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
@@ -231,7 +234,13 @@ export function CompanyForm({
           return;
         }
         setBusy(true);
-        await onSave(p.data);
+        if (await onSave(p.data)) {
+          setError('');
+          onDirtyChange?.(false);
+        } else
+          setError(
+            'Could not save. Your settings are still here. Check the connection or reload the latest shared records.',
+          );
         setBusy(false);
       }}
     >

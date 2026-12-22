@@ -1,0 +1,1896 @@
+{
+  "asOf": "2026-12-22",
+  "workspaceVersion": 15,
+  "figures": {
+    "documents": 20,
+    "invoices": 3,
+    "quotations": 17,
+    "currencies": [
+      {
+        "currency": "UGX",
+        "invoiceValue": 15199720,
+        "recordedPayments": 15199720,
+        "invoiceBalance": 0,
+        "quotationValue": 55008720,
+        "pricedQuotations": 16,
+        "unpricedQuotations": 1
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "q-itz-2026-016",
+      "reference": "Q-ITZ-2026-016",
+      "kind": "quotation",
+      "project": "Sink unit and wall shelves",
+      "date": "2026-12-19",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 1235000,
+      "discount": 0,
+      "tax": 0,
+      "total": 1235000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "Square steel tube",
+          "specification": "40 x 40 x 1.2mm",
+          "quantity": 8,
+          "unit": "pcs",
+          "price": 42000,
+          "amount": 336000
+        },
+        {
+          "description": "Square steel tube",
+          "specification": "20 x 20 x 1.2mm",
+          "quantity": 3,
+          "unit": "pcs",
+          "price": 23000,
+          "amount": 69000
+        },
+        {
+          "description": "Wood",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 150000,
+          "amount": 150000
+        },
+        {
+          "description": "Stainless steel sink unit",
+          "specification": "Sink, faucet , plumbing pipes",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 200000,
+          "amount": 200000
+        },
+        {
+          "description": "Consumables",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 150000,
+          "amount": 150000
+        },
+        {
+          "description": "Labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 250000,
+          "amount": 250000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 30000,
+          "amount": 30000
+        },
+        {
+          "description": "Screw and plugs",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 50000,
+          "amount": 50000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-015",
+      "reference": "Q-ITZ-2026-015",
+      "kind": "quotation",
+      "project": "Kiosk fabrication",
+      "date": "2026-12-14",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 3038000,
+      "discount": 0,
+      "tax": 0,
+      "total": 3038000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "Sheet plates",
+          "specification": "1.2mm",
+          "quantity": 10,
+          "unit": "pcs",
+          "price": 130000,
+          "amount": 1300000
+        },
+        {
+          "description": "Square steel tube",
+          "specification": "1.2mm",
+          "quantity": 10,
+          "unit": "pcs",
+          "price": 25000,
+          "amount": 250000
+        },
+        {
+          "description": "sheets",
+          "specification": "Iron",
+          "quantity": 4,
+          "unit": "pcs",
+          "price": 45000,
+          "amount": 180000
+        },
+        {
+          "description": "Wood",
+          "specification": "Boards",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 115000,
+          "amount": 230000
+        },
+        {
+          "description": "Steel angle line",
+          "specification": "40 x 4mm",
+          "quantity": 4,
+          "unit": "pcs",
+          "price": 48000,
+          "amount": 192000
+        },
+        {
+          "description": "Hinges",
+          "specification": "",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 18000,
+          "amount": 36000
+        },
+        {
+          "description": "Consumables",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 250000,
+          "amount": 250000
+        },
+        {
+          "description": "Labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 500000,
+          "amount": 500000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 100000,
+          "amount": 100000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-014",
+      "reference": "Q-ITZ-2026-014",
+      "kind": "quotation",
+      "project": "Storage compartments",
+      "date": "2026-12-14",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 1373000,
+      "discount": 0,
+      "tax": 0,
+      "total": 1373000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "Steel angle line",
+          "specification": "40x 4mm",
+          "quantity": 6,
+          "unit": "pcs",
+          "price": 48000,
+          "amount": 288000
+        },
+        {
+          "description": "Wood",
+          "specification": "",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 115000,
+          "amount": 230000
+        },
+        {
+          "description": "Bolts and plugs",
+          "specification": "",
+          "quantity": 40,
+          "unit": "pcs",
+          "price": 2000,
+          "amount": 80000
+        },
+        {
+          "description": "Square steel tube",
+          "specification": "30x 30 x 1.2",
+          "quantity": 3,
+          "unit": "pcs",
+          "price": 25000,
+          "amount": 75000
+        },
+        {
+          "description": "Consumables",
+          "specification": "Paint , wires , thinner, filler , sand paper",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 200000,
+          "amount": 200000
+        },
+        {
+          "description": "Labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 400000,
+          "amount": 400000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 100000,
+          "amount": 100000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-013",
+      "reference": "Q-ITZ-2026-013",
+      "kind": "quotation",
+      "project": "Door repairs",
+      "date": "2026-12-14",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 1110000,
+      "discount": 0,
+      "tax": 0,
+      "total": 1110000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "Locks",
+          "specification": "",
+          "quantity": 12,
+          "unit": "pcs",
+          "price": 50000,
+          "amount": 600000
+        },
+        {
+          "description": "Labour",
+          "specification": "",
+          "quantity": 12,
+          "unit": "pcs",
+          "price": 30000,
+          "amount": 360000
+        },
+        {
+          "description": "Consumables",
+          "specification": "Wires , disks , paint , thinner , filla",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 150000,
+          "amount": 150000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-012",
+      "reference": "Q-ITZ-2026-012",
+      "kind": "quotation",
+      "project": "Railing",
+      "date": "2026-12-14",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 575000,
+      "discount": 0,
+      "tax": 0,
+      "total": 575000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "Per metre",
+          "specification": "",
+          "quantity": 5,
+          "unit": "pcs",
+          "price": 85000,
+          "amount": 425000
+        },
+        {
+          "description": "Bolts",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 50000,
+          "amount": 50000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 100000,
+          "amount": 100000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-011",
+      "reference": "Q-ITZ-2026-011",
+      "kind": "quotation",
+      "project": "Sliding gate, 10 ft × 18 ft",
+      "date": "2026-12-13",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 6294000,
+      "discount": 0,
+      "tax": 0,
+      "total": 6294000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "Rectangular steel tube",
+          "specification": "80 x 40 x 1.2mm",
+          "quantity": 15,
+          "unit": "pcs",
+          "price": 75000,
+          "amount": 1125000
+        },
+        {
+          "description": "Rectangular steel tube",
+          "specification": "60 x 40 x 1.5mm",
+          "quantity": 6,
+          "unit": "pcs",
+          "price": 83000,
+          "amount": 498000
+        },
+        {
+          "description": "Steel plate",
+          "specification": "1.2mm",
+          "quantity": 11,
+          "unit": "pcs",
+          "price": 125000,
+          "amount": 1375000
+        },
+        {
+          "description": "Rollers",
+          "specification": "",
+          "quantity": 4,
+          "unit": "pcs",
+          "price": 50000,
+          "amount": 200000
+        },
+        {
+          "description": "Steel angle line",
+          "specification": "50x6mm",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 78000,
+          "amount": 156000
+        },
+        {
+          "description": "Steel bar",
+          "specification": "Rt 16",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 70000,
+          "amount": 140000
+        },
+        {
+          "description": "Locks",
+          "specification": "",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 75000,
+          "amount": 150000
+        },
+        {
+          "description": "Consumables",
+          "specification": "Paint , thinner , filler , sand paper , welding rods , cutting disks",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 500000,
+          "amount": 500000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 150000,
+          "amount": 150000
+        },
+        {
+          "description": "Labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 2000000,
+          "amount": 2000000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-010",
+      "reference": "Q-ITZ-2026-010",
+      "kind": "quotation",
+      "project": "Door and window fabrication",
+      "date": "2026-12-12",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 10788720,
+      "discount": 0,
+      "tax": 0,
+      "total": 10788720,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "Rectangular steel tube",
+          "specification": "80 x 40 x 1.2",
+          "quantity": 12,
+          "unit": "pcs",
+          "price": 95000,
+          "amount": 1140000
+        },
+        {
+          "description": "Rectangular steel tube",
+          "specification": "60 x 40 x 1.2",
+          "quantity": 12,
+          "unit": "pcs",
+          "price": 65000,
+          "amount": 780000
+        },
+        {
+          "description": "Rectangular steel tube",
+          "specification": "40 x 20 x 1.2",
+          "quantity": 34,
+          "unit": "pcs",
+          "price": 44080,
+          "amount": 1498720
+        },
+        {
+          "description": "Rectangular steel  tube",
+          "specification": "30 x 20 x 1.2",
+          "quantity": 16,
+          "unit": "pcs",
+          "price": 35000,
+          "amount": 560000
+        },
+        {
+          "description": "Square steel tube",
+          "specification": "20 x 20 x 1.2",
+          "quantity": 27,
+          "unit": "pcs",
+          "price": 27000,
+          "amount": 729000
+        },
+        {
+          "description": "Steel rail",
+          "specification": "Rt 12",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 75000,
+          "amount": 75000
+        },
+        {
+          "description": "Wheels",
+          "specification": "",
+          "quantity": 4,
+          "unit": "pcs",
+          "price": 12000,
+          "amount": 48000
+        },
+        {
+          "description": "Louvers",
+          "specification": "",
+          "quantity": 40,
+          "unit": "pcs",
+          "price": 10000,
+          "amount": 400000
+        },
+        {
+          "description": "Plates",
+          "specification": "",
+          "quantity": 60,
+          "unit": "pcs",
+          "price": 10000,
+          "amount": 600000
+        },
+        {
+          "description": "Hinges",
+          "specification": "",
+          "quantity": 8,
+          "unit": "pcs",
+          "price": 6000,
+          "amount": 48000
+        },
+        {
+          "description": "Locks",
+          "specification": "",
+          "quantity": 3,
+          "unit": "pcs",
+          "price": 70000,
+          "amount": 210000
+        },
+        {
+          "description": "Consumables",
+          "specification": "Paint , thinner,  filler , sand paper , welding Rods,  cutting disks",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 950000,
+          "amount": 950000
+        },
+        {
+          "description": "Labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 3000000,
+          "amount": 3000000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 750000,
+          "amount": 750000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-009",
+      "reference": "Q-ITZ-2026-009",
+      "kind": "quotation",
+      "project": "Railing",
+      "date": "2026-12-11",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 1441000,
+      "discount": 0,
+      "tax": 0,
+      "total": 1441000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "Steel , flat",
+          "specification": "",
+          "quantity": 5,
+          "unit": "pcs",
+          "price": 50000,
+          "amount": 250000
+        },
+        {
+          "description": "Steel square tube",
+          "specification": "40 x 40 x 1.2",
+          "quantity": 3,
+          "unit": "pcs",
+          "price": 47000,
+          "amount": 141000
+        },
+        {
+          "description": "Round steel bar",
+          "specification": "16",
+          "quantity": 5,
+          "unit": "pcs",
+          "price": 90000,
+          "amount": 450000
+        },
+        {
+          "description": "Labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 200000,
+          "amount": 200000
+        },
+        {
+          "description": "Consumables",
+          "specification": "Paint , filla , thinner , sand paper , disks , wires",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 250000,
+          "amount": 250000
+        },
+        {
+          "description": "Bolts and plugs",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 50000,
+          "amount": 50000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 100000,
+          "amount": 100000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-008",
+      "reference": "Q-ITZ-2026-008",
+      "kind": "quotation",
+      "project": "Balustrade",
+      "date": "2026-12-08",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 2892000,
+      "discount": 0,
+      "tax": 0,
+      "total": 2892000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "steel , Rectangular tube",
+          "specification": "50 x 25 x 1.2mm",
+          "quantity": 7,
+          "unit": "pcs",
+          "price": 46000,
+          "amount": 322000
+        },
+        {
+          "description": "steel , square tube",
+          "specification": "40 x 40 x 1.2mm",
+          "quantity": 7,
+          "unit": "pcs",
+          "price": 42000,
+          "amount": 294000
+        },
+        {
+          "description": "steel square tube",
+          "specification": "30 x 30 x 1.2",
+          "quantity": 12,
+          "unit": "pcs",
+          "price": 27000,
+          "amount": 324000
+        },
+        {
+          "description": "steel , square tube",
+          "specification": "20 x 20 x 1.2",
+          "quantity": 33,
+          "unit": "pcs",
+          "price": 22000,
+          "amount": 726000
+        },
+        {
+          "description": "consumables",
+          "specification": "thinner , filla, sand paper, cutting and grinding disks, welding dires",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 500000,
+          "amount": 500000
+        },
+        {
+          "description": "labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 600000,
+          "amount": 600000
+        },
+        {
+          "description": "BOLTS AND PLUG",
+          "specification": "",
+          "quantity": 84,
+          "unit": "pcs",
+          "price": 1500,
+          "amount": 126000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-007",
+      "reference": "Q-ITZ-2026-007",
+      "kind": "quotation",
+      "project": "Office rack",
+      "date": "2026-12-08",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 149000,
+      "discount": 0,
+      "tax": 0,
+      "total": 149000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "steel , square tube",
+          "specification": "25 x 25 x 1.2mm",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 41000,
+          "amount": 41000
+        },
+        {
+          "description": "WOOD",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 53000,
+          "amount": 53000
+        },
+        {
+          "description": "WHEELS",
+          "specification": "",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 10000,
+          "amount": 20000
+        },
+        {
+          "description": "FILLA AND PAINT",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 25000,
+          "amount": 25000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 10000,
+          "amount": 10000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-006",
+      "reference": "Q-ITZ-2026-006",
+      "kind": "quotation",
+      "project": "Balustrade",
+      "date": "2026-11-19",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 377000,
+      "discount": 0,
+      "tax": 0,
+      "total": 377000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "steel , square tube",
+          "specification": "50 x 25 x 1.2mm",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 43000,
+          "amount": 43000
+        },
+        {
+          "description": "steel , square tube",
+          "specification": "40 x 40 x 1.2mm",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 39000,
+          "amount": 39000
+        },
+        {
+          "description": "steel , square tube",
+          "specification": "30 x 30 x 1.2mm",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 25000,
+          "amount": 50000
+        },
+        {
+          "description": "steel , square tube",
+          "specification": "20 x 20 x 1.2mm",
+          "quantity": 5,
+          "unit": "pcs",
+          "price": 19000,
+          "amount": 95000
+        },
+        {
+          "description": "bolts and plugs",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 20000,
+          "amount": 20000
+        },
+        {
+          "description": "comsumables",
+          "specification": "paint , thinner , filler , welding wires, cutting disks",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 50000,
+          "amount": 50000
+        },
+        {
+          "description": "labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 60000,
+          "amount": 60000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 20000,
+          "amount": 20000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-005",
+      "reference": "Q-ITZ-2026-005",
+      "kind": "quotation",
+      "project": "Sliding gate",
+      "date": "2026-11-18",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 1835000,
+      "discount": 0,
+      "tax": 0,
+      "total": 1835000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "STEEL RECTANGULAR PIPE",
+          "specification": "60 X 40 X 1.2mm",
+          "quantity": 6,
+          "unit": "pcs",
+          "price": 56000,
+          "amount": 336000
+        },
+        {
+          "description": "STEEL PLATE",
+          "specification": "1.2mm",
+          "quantity": 3,
+          "unit": "pcs",
+          "price": 68000,
+          "amount": 204000
+        },
+        {
+          "description": "STEEL , SQUARE PIPE",
+          "specification": "40 X40 X 1.2mm",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 32000,
+          "amount": 64000
+        },
+        {
+          "description": "STEEL , SQUARE PIPE",
+          "specification": "20 X 20 X 1.2",
+          "quantity": 9,
+          "unit": "pcs",
+          "price": 27000,
+          "amount": 243000
+        },
+        {
+          "description": "STEEL ROUND PIPE",
+          "specification": "1.2",
+          "quantity": 6,
+          "unit": "pcs",
+          "price": 32000,
+          "amount": 192000
+        },
+        {
+          "description": "STEEL SQAURE PIPE",
+          "specification": "16 X 16 X 1.2",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 20000,
+          "amount": 40000
+        },
+        {
+          "description": "BEARING",
+          "specification": "",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 25000,
+          "amount": 50000
+        },
+        {
+          "description": "STEEL ROD",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 25000,
+          "amount": 25000
+        },
+        {
+          "description": "STEEL KNOB",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 7000,
+          "amount": 7000
+        },
+        {
+          "description": "HOOKS",
+          "specification": "",
+          "quantity": 8,
+          "unit": "pcs",
+          "price": 3000,
+          "amount": 24000
+        },
+        {
+          "description": "CONSUMABLES",
+          "specification": "WELDING RODS , CUTTING DISK , GRINDING , FILLA , THINNER , PAINT",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 150000,
+          "amount": 150000
+        },
+        {
+          "description": "MACHINE WORKS",
+          "specification": "MAKING THE DESIGNS",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 100000,
+          "amount": 100000
+        },
+        {
+          "description": "LABOUR",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 400000,
+          "amount": 400000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-004",
+      "reference": "Q-ITZ-2026-004",
+      "kind": "quotation",
+      "project": "Secure storage boxes",
+      "date": "2026-11-15",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 1480000,
+      "discount": 0,
+      "tax": 0,
+      "total": 1480000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "STEEL PLATE",
+          "specification": "4mm",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 380000,
+          "amount": 760000
+        },
+        {
+          "description": "STEEL , ANGLE LINE",
+          "specification": "50 X 50 X 1.2mm",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 70000,
+          "amount": 70000
+        },
+        {
+          "description": "lock system",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 250000,
+          "amount": 250000
+        },
+        {
+          "description": "machine work (bending the plate)",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 100000,
+          "amount": 100000
+        },
+        {
+          "description": "ankers",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 50000,
+          "amount": 50000
+        },
+        {
+          "description": "consumables",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 150000,
+          "amount": 150000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 100000,
+          "amount": 100000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-003",
+      "reference": "Q-ITZ-2026-003",
+      "kind": "quotation",
+      "project": "Roof structure",
+      "date": "2026-11-08",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 3565000,
+      "discount": 0,
+      "tax": 0,
+      "total": 3565000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "SQUARE TUBE",
+          "specification": "75 x 75 x 2mm",
+          "quantity": 3,
+          "unit": "pcs",
+          "price": 130000,
+          "amount": 390000
+        },
+        {
+          "description": "base plate steel",
+          "specification": "12mm",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 180000,
+          "amount": 180000
+        },
+        {
+          "description": "sheets",
+          "specification": "iron",
+          "quantity": 6,
+          "unit": "pcs",
+          "price": 40000,
+          "amount": 240000
+        },
+        {
+          "description": "plate steel",
+          "specification": "1.2mm",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 125000,
+          "amount": 250000
+        },
+        {
+          "description": "bolts and plugs",
+          "specification": "",
+          "quantity": 30,
+          "unit": "pcs",
+          "price": 1500,
+          "amount": 45000
+        },
+        {
+          "description": "roofing screws",
+          "specification": "",
+          "quantity": 150,
+          "unit": "pcs",
+          "price": 500,
+          "amount": 75000
+        },
+        {
+          "description": "consumables",
+          "specification": "welding rods , cutting disks, grinding disks , thinner , paint , filler , sand paper",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 600000,
+          "amount": 600000
+        },
+        {
+          "description": "labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 1000000,
+          "amount": 1000000
+        },
+        {
+          "description": "rectangular tube",
+          "specification": "40 x 40 x 1.2mm",
+          "quantity": 13,
+          "unit": "pcs",
+          "price": 45000,
+          "amount": 585000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 200000,
+          "amount": 200000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-002",
+      "reference": "Q-ITZ-2026-002",
+      "kind": "quotation",
+      "project": "Door/window grilles, balustrades and gates",
+      "date": "2026-11-06",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": false,
+      "subtotal": 0,
+      "discount": 0,
+      "tax": 0,
+      "total": 0,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "STEEL SQUARE TUBE",
+          "specification": "40 X 40 X 1.5mm",
+          "quantity": 160,
+          "unit": "pcs",
+          "price": 0,
+          "amount": 0
+        },
+        {
+          "description": "STEEL SQUARE TUBE",
+          "specification": "20 X 20 x 1.5mm",
+          "quantity": 497,
+          "unit": "pcs",
+          "price": 0,
+          "amount": 0
+        },
+        {
+          "description": "STEEL RECTANGULAR TUBE",
+          "specification": "60 X 40 X 1.5mm",
+          "quantity": 190,
+          "unit": "pcs",
+          "price": 0,
+          "amount": 0
+        },
+        {
+          "description": "GALVERNIZED STEEL",
+          "specification": "CHANNEL",
+          "quantity": 20,
+          "unit": "pcs",
+          "price": 0,
+          "amount": 0
+        },
+        {
+          "description": "STEEL SQUARE TUBE",
+          "specification": "40 X 40",
+          "quantity": 15,
+          "unit": "pcs",
+          "price": 0,
+          "amount": 0
+        },
+        {
+          "description": "STEEL RECTANGULAR TUBE",
+          "specification": "30 X 20 x 1.5mm",
+          "quantity": 164,
+          "unit": "pcs",
+          "price": 0,
+          "amount": 0
+        },
+        {
+          "description": "STEEL RECTANGULAR TUBE",
+          "specification": "40 X 20 X 1.5mm",
+          "quantity": 60,
+          "unit": "pcs",
+          "price": 0,
+          "amount": 0
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "q-itz-2026-001",
+      "reference": "Q-ITZ-2026-001",
+      "kind": "quotation",
+      "project": "Repairs, finishing, balustrades and retractable washing line",
+      "date": "2026-11-04",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 6031000,
+      "discount": 0,
+      "tax": 0,
+      "total": 6031000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "DOOR REPAIRS",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 631000,
+          "amount": 631000
+        },
+        {
+          "description": "SHEET",
+          "specification": "STEEL",
+          "quantity": 6,
+          "unit": "pcs",
+          "price": 80000,
+          "amount": 480000
+        },
+        {
+          "description": "SHEETS METAL WORKS",
+          "specification": "",
+          "quantity": 6,
+          "unit": "pcs",
+          "price": 80000,
+          "amount": 480000
+        },
+        {
+          "description": "BUTTERFLY HINGES",
+          "specification": "",
+          "quantity": 12,
+          "unit": "pcs",
+          "price": 17000,
+          "amount": 204000
+        },
+        {
+          "description": "SQUARE TUBE",
+          "specification": "STEEL 12 X 12 X 1.2",
+          "quantity": 12,
+          "unit": "pcs",
+          "price": 11000,
+          "amount": 132000
+        },
+        {
+          "description": "SQUARE TUBE",
+          "specification": "80 X40 X 1.mm",
+          "quantity": 4,
+          "unit": "pcs",
+          "price": 90000,
+          "amount": 360000
+        },
+        {
+          "description": "DOOR LOCKS",
+          "specification": "HANDLE , LOCK AND KEY",
+          "quantity": 12,
+          "unit": "pcs",
+          "price": 70000,
+          "amount": 840000
+        },
+        {
+          "description": "LOUVERS",
+          "specification": "STEEL",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 8000,
+          "amount": 16000
+        },
+        {
+          "description": "PERIMETER WALL( BALUSTRADES)",
+          "specification": "STEEL",
+          "quantity": 10,
+          "unit": "pcs",
+          "price": 75000,
+          "amount": 750000
+        },
+        {
+          "description": "LABOUR",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 600000,
+          "amount": 600000
+        },
+        {
+          "description": "CONSUMABLES",
+          "specification": "WELDING RODS , CUTTING DISK,",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 200000,
+          "amount": 200000
+        },
+        {
+          "description": "PAINT WORKS",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 1338000,
+          "amount": 1338000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "quo-2026-028",
+      "reference": "QUO-2026-028",
+      "kind": "quotation",
+      "project": "Balustrade fabrication",
+      "date": "2026-11-02",
+      "currency": "UGX",
+      "status": "Issued quotation",
+      "source": "workspace",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 12825000,
+      "discount": 0,
+      "tax": 0,
+      "total": 12825000,
+      "paid": null,
+      "balance": null,
+      "basis": "Current workspace document, presented as a reviewer copy.",
+      "items": [
+        {
+          "description": "40 x 40 steel tube",
+          "specification": "1.2mm",
+          "quantity": 100,
+          "unit": "pcs",
+          "price": 44000,
+          "amount": 4400000
+        },
+        {
+          "description": "round steel tubes",
+          "specification": "25mm",
+          "quantity": 110,
+          "unit": "pcs",
+          "price": 26000,
+          "amount": 2860000
+        },
+        {
+          "description": "40 x 20 steel tube",
+          "specification": "1.2mm",
+          "quantity": 70,
+          "unit": "pcs",
+          "price": 37000,
+          "amount": 2590000
+        },
+        {
+          "description": "flat 25",
+          "specification": "steel",
+          "quantity": 3,
+          "unit": "pcs",
+          "price": 80000,
+          "amount": 240000
+        },
+        {
+          "description": "consumables",
+          "specification": "paint , thinner , filler , welding wires , cutting disks , grinding disks",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 800000,
+          "amount": 800000
+        },
+        {
+          "description": "labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 1500000,
+          "amount": 1500000
+        },
+        {
+          "description": "installation",
+          "specification": "",
+          "quantity": 47,
+          "unit": "pcs",
+          "price": 5000,
+          "amount": 235000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 200000,
+          "amount": 200000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "i-itz-2026-001",
+      "reference": "I-ITZ-2026-001",
+      "kind": "invoice",
+      "project": "Kiosk fabrication",
+      "date": "2026-12-22",
+      "currency": "UGX",
+      "status": "Paid (recorded)",
+      "source": "workspace",
+      "sourceReference": "Q-ITZ-2026-015",
+      "priceComplete": true,
+      "subtotal": 3038000,
+      "discount": 0,
+      "tax": 0,
+      "total": 3038000,
+      "paid": 3038000,
+      "balance": 0,
+      "basis": "Reconstructed invoice; original quotation retained. Payment date follows the owner-supplied three-day rule.",
+      "items": [
+        {
+          "description": "Sheet plates",
+          "specification": "1.2mm",
+          "quantity": 10,
+          "unit": "pcs",
+          "price": 130000,
+          "amount": 1300000
+        },
+        {
+          "description": "Square steel tube",
+          "specification": "1.2mm",
+          "quantity": 10,
+          "unit": "pcs",
+          "price": 25000,
+          "amount": 250000
+        },
+        {
+          "description": "sheets",
+          "specification": "Iron",
+          "quantity": 4,
+          "unit": "pcs",
+          "price": 45000,
+          "amount": 180000
+        },
+        {
+          "description": "Wood",
+          "specification": "Boards",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 115000,
+          "amount": 230000
+        },
+        {
+          "description": "Steel angle line",
+          "specification": "40 x 4mm",
+          "quantity": 4,
+          "unit": "pcs",
+          "price": 48000,
+          "amount": 192000
+        },
+        {
+          "description": "Hinges",
+          "specification": "",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 18000,
+          "amount": 36000
+        },
+        {
+          "description": "Consumables",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 250000,
+          "amount": 250000
+        },
+        {
+          "description": "Labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 500000,
+          "amount": 500000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 100000,
+          "amount": 100000
+        }
+      ],
+      "payments": [
+        {
+          "date": "2026-12-17",
+          "amount": 3038000
+        }
+      ]
+    },
+    {
+      "id": "i-itz-2026-002",
+      "reference": "I-ITZ-2026-002",
+      "kind": "invoice",
+      "project": "Door and window fabrication",
+      "date": "2026-12-22",
+      "currency": "UGX",
+      "status": "Paid (recorded)",
+      "source": "workspace",
+      "sourceReference": "Q-ITZ-2026-010",
+      "priceComplete": true,
+      "subtotal": 10788720,
+      "discount": 0,
+      "tax": 0,
+      "total": 10788720,
+      "paid": 10788720,
+      "balance": 0,
+      "basis": "Reconstructed invoice; original quotation retained. Payment date follows the owner-supplied three-day rule.",
+      "items": [
+        {
+          "description": "Rectangular steel tube",
+          "specification": "80 x 40 x 1.2",
+          "quantity": 12,
+          "unit": "pcs",
+          "price": 95000,
+          "amount": 1140000
+        },
+        {
+          "description": "Rectangular steel tube",
+          "specification": "60 x 40 x 1.2",
+          "quantity": 12,
+          "unit": "pcs",
+          "price": 65000,
+          "amount": 780000
+        },
+        {
+          "description": "Rectangular steel tube",
+          "specification": "40 x 20 x 1.2",
+          "quantity": 34,
+          "unit": "pcs",
+          "price": 44080,
+          "amount": 1498720
+        },
+        {
+          "description": "Rectangular steel  tube",
+          "specification": "30 x 20 x 1.2",
+          "quantity": 16,
+          "unit": "pcs",
+          "price": 35000,
+          "amount": 560000
+        },
+        {
+          "description": "Square steel tube",
+          "specification": "20 x 20 x 1.2",
+          "quantity": 27,
+          "unit": "pcs",
+          "price": 27000,
+          "amount": 729000
+        },
+        {
+          "description": "Steel rail",
+          "specification": "Rt 12",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 75000,
+          "amount": 75000
+        },
+        {
+          "description": "Wheels",
+          "specification": "",
+          "quantity": 4,
+          "unit": "pcs",
+          "price": 12000,
+          "amount": 48000
+        },
+        {
+          "description": "Louvers",
+          "specification": "",
+          "quantity": 40,
+          "unit": "pcs",
+          "price": 10000,
+          "amount": 400000
+        },
+        {
+          "description": "Plates",
+          "specification": "",
+          "quantity": 60,
+          "unit": "pcs",
+          "price": 10000,
+          "amount": 600000
+        },
+        {
+          "description": "Hinges",
+          "specification": "",
+          "quantity": 8,
+          "unit": "pcs",
+          "price": 6000,
+          "amount": 48000
+        },
+        {
+          "description": "Locks",
+          "specification": "",
+          "quantity": 3,
+          "unit": "pcs",
+          "price": 70000,
+          "amount": 210000
+        },
+        {
+          "description": "Consumables",
+          "specification": "Paint , thinner,  filler , sand paper , welding Rods,  cutting disks",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 950000,
+          "amount": 950000
+        },
+        {
+          "description": "Labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 3000000,
+          "amount": 3000000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 750000,
+          "amount": 750000
+        }
+      ],
+      "payments": [
+        {
+          "date": "2026-12-15",
+          "amount": 10788720
+        }
+      ]
+    },
+    {
+      "id": "i-itz-2026-003",
+      "reference": "I-ITZ-2026-003",
+      "kind": "invoice",
+      "project": "Storage compartments",
+      "date": "2026-12-22",
+      "currency": "UGX",
+      "status": "Paid (recorded)",
+      "source": "workspace",
+      "sourceReference": "Q-ITZ-2026-014",
+      "priceComplete": true,
+      "subtotal": 1373000,
+      "discount": 0,
+      "tax": 0,
+      "total": 1373000,
+      "paid": 1373000,
+      "balance": 0,
+      "basis": "Reconstructed invoice; original quotation retained. Payment date follows the owner-supplied three-day rule.",
+      "items": [
+        {
+          "description": "Steel angle line",
+          "specification": "40x 4mm",
+          "quantity": 6,
+          "unit": "pcs",
+          "price": 48000,
+          "amount": 288000
+        },
+        {
+          "description": "Wood",
+          "specification": "",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 115000,
+          "amount": 230000
+        },
+        {
+          "description": "Bolts and plugs",
+          "specification": "",
+          "quantity": 40,
+          "unit": "pcs",
+          "price": 2000,
+          "amount": 80000
+        },
+        {
+          "description": "Square steel tube",
+          "specification": "30x 30 x 1.2",
+          "quantity": 3,
+          "unit": "pcs",
+          "price": 25000,
+          "amount": 75000
+        },
+        {
+          "description": "Consumables",
+          "specification": "Paint , wires , thinner, filler , sand paper",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 200000,
+          "amount": 200000
+        },
+        {
+          "description": "Labour",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 400000,
+          "amount": 400000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "pcs",
+          "price": 100000,
+          "amount": 100000
+        }
+      ],
+      "payments": [
+        {
+          "date": "2026-12-17",
+          "amount": 1373000
+        }
+      ]
+    },
+    {
+      "id": "historical-gazebo",
+      "reference": "Historical gazebo quotation",
+      "kind": "quotation",
+      "project": "Gazebo fabrication, 21 × 21 ft",
+      "date": null,
+      "currency": "UGX",
+      "status": "Paid / completed (owner confirmed)",
+      "source": "historical",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": 12058200,
+      "paid": null,
+      "balance": null,
+      "basis": "Source-derived summary of the supplied unnumbered quotation. Owner confirmed the printed settled total; no issue date supplied. A fresh itemised reconstruction is not asserted.",
+      "items": [],
+      "payments": []
+    },
+    {
+      "id": "historical-doors-windows",
+      "reference": "Historical door/window quotation",
+      "kind": "quotation",
+      "project": "Door and window package",
+      "date": null,
+      "currency": "UGX",
+      "status": "Paid / completed (owner confirmed)",
+      "source": "historical",
+      "sourceReference": null,
+      "priceComplete": true,
+      "subtotal": 3380000,
+      "discount": 0,
+      "tax": 0,
+      "total": 3380000,
+      "paid": null,
+      "balance": null,
+      "basis": "Source-derived copy of the supplied unnumbered quotation. Owner confirms completion and payment. Issue and payment dates not supplied.",
+      "items": [
+        {
+          "description": "Doors",
+          "specification": "",
+          "quantity": 3,
+          "unit": "pcs",
+          "price": 500000,
+          "amount": 1500000
+        },
+        {
+          "description": "Large windows",
+          "specification": "",
+          "quantity": 3,
+          "unit": "pcs",
+          "price": 380000,
+          "amount": 1140000
+        },
+        {
+          "description": "Bathroom windows",
+          "specification": "",
+          "quantity": 2,
+          "unit": "pcs",
+          "price": 270000,
+          "amount": 540000
+        },
+        {
+          "description": "Transport",
+          "specification": "",
+          "quantity": 1,
+          "unit": "job",
+          "price": 200000,
+          "amount": 200000
+        }
+      ],
+      "payments": []
+    }
+  ]
+}

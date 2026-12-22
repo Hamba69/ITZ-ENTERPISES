@@ -4,32 +4,64 @@ import { z } from 'zod';
 import { authorizeAdmin } from '@/lib/auth/admin';
 import { hashToken, reconcileReceipts } from '@/lib/client-link-server';
 import { readClientRequest, reply } from '@/lib/client-request';
+import { conditionalReply, dataTag } from '@/lib/conditional-response';
+import { readAll } from '@/lib/read-all';
 export const dynamic = 'force-dynamic';
-export async function GET() {
+export async function GET(request: NextRequest) {
   const access = await authorizeAdmin();
   if (!access.ok) return reply({ error: access.message }, access.status);
   const [links, comments, galleries, media] = await Promise.all([
-    access.client.from('itz_client_links').select('*'),
-    access.client.from('itz_client_comments').select('*').order('created_at'),
-    access.client.from('itz_galleries').select('*').order('title'),
-    access.client.from('itz_gallery_media').select('*').order('position'),
+    readAll((from, to) =>
+      access.client.from('itz_client_links').select('*').order('id').range(from, to),
+    ),
+    readAll((from, to) =>
+      access.client
+        .from('itz_client_comments')
+        .select('*')
+        .order('created_at')
+        .order('id')
+        .range(from, to),
+    ),
+    readAll((from, to) =>
+      access.client.from('itz_galleries').select('*').order('title').order('id').range(from, to),
+    ),
+    readAll((from, to) =>
+      access.client
+        .from('itz_gallery_media')
+        .select('*')
+        .order('position')
+        .order('id')
+        .range(from, to),
+    ),
   ]);
   if ([links, comments, galleries, media].some((r) => r.error))
     return reply({ error: 'Client links unavailable. Check the migration.' }, 503);
+  const tag = dataTag({
+    links: links.data,
+    comments: comments.data,
+    galleries: galleries.data,
+    media: media.data,
+    previewWindow: media.data?.some((m) => m.ready) ? Math.floor(Date.now() / 2700000) : 0,
+  });
+  if (request.headers.get('if-none-match') === tag) return conditionalReply(request, null, tag);
   const paths = (media.data || []).filter((m) => m.ready).map((m) => m.poster_path || m.path);
   const signed = paths.length
     ? await access.client.storage.from('itz-project-media').createSignedUrls(paths, 3600)
     : null;
   const previews = new Map(signed?.data?.map((item) => [item.path, item.signedUrl]) || []);
-  return reply({
-    links: links.data?.map((l) => ({
-      ...l,
-      unread: comments.data?.filter((c) => c.link_id === l.id && !c.staff && !c.read_at).length,
-    })),
-    comments: comments.data,
-    galleries: galleries.data,
-    media: media.data?.map((m) => ({ ...m, url: previews.get(m.poster_path || m.path) })),
-  });
+  return conditionalReply(
+    request,
+    {
+      links: links.data?.map((l) => ({
+        ...l,
+        unread: comments.data?.filter((c) => c.link_id === l.id && !c.staff && !c.read_at).length,
+      })),
+      comments: comments.data,
+      galleries: galleries.data,
+      media: media.data?.map((m) => ({ ...m, url: previews.get(m.poster_path || m.path) })),
+    },
+    tag,
+  );
 }
 const input = z.object({
   action: z.enum([
