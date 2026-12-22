@@ -8,10 +8,12 @@ export async function GET(request: NextRequest) {
     if (!error)
       return NextResponse.redirect(
         new URL(
-          request.nextUrl.searchParams.get('recovery') === '1' ? '/?recovery=1' : '/?confirmed=1',
+          request.nextUrl.searchParams.get('recovery') === '1'
+            ? '/admin?recovery=1'
+            : '/admin?confirmed=1',
           request.url,
         ),
       );
   }
-  return NextResponse.redirect(new URL('/?auth_error=link_expired', request.url));
+  return NextResponse.redirect(new URL('/admin?auth_error=link_expired', request.url));
 }

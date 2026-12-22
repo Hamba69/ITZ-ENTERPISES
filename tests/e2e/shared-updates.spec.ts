@@ -47,7 +47,7 @@ async function sharedDevices(browser: Browser, initial: Workspace = emptyWorkspa
   const pages = await Promise.all(
     contexts.map(async (c) => {
       const p = await c.newPage();
-      await p.goto('/');
+      await p.goto('/admin');
       await expect(p.locator('.storage-state')).toContainText('Cloud connected');
       return p;
     }),

@@ -29,7 +29,7 @@ test('requires an allowlisted sign-in and does not offer public registration', a
       body: JSON.stringify({ error: 'Sign in to access ITZ Studio.' }),
     }),
   );
-  await page.goto('/');
+  await page.goto('/admin');
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Sign in to ITZ Studio' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Create an account' })).toHaveCount(0);
@@ -68,7 +68,7 @@ test('technical admins can open infrastructure status', async ({ page, context }
       }),
     }),
   );
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: 'Infrastructure', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Running infrastructure' })).toBeVisible();
   await expect(page.locator('.infrastructure-grid')).toContainText('example.vercel.app');
@@ -82,7 +82,7 @@ test('invoice lifecycle, exact totals, measurement schedule, PDF, persistence an
 }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/admin');
   await expect(page.getByRole('heading', { name: 'Good work. Clear numbers.' })).toBeVisible();
   await page.getByRole('button', { name: 'Create invoice', exact: true }).click();
   await page.getByLabel('Client name', { exact: true }).fill('Browser Test Client');
@@ -148,7 +148,7 @@ test('invoice lifecycle, exact totals, measurement schedule, PDF, persistence an
 test('collapsible sidebar and tabular item entry keep quotation totals in sync', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: 'Collapse sidebar' }).click();
   await expect(page.locator('.app-shell')).toHaveClass(/sidebar-collapsed/);
   await page.getByRole('button', { name: 'Expand sidebar' }).click();
@@ -169,7 +169,7 @@ test('collapsible sidebar and tabular item entry keep quotation totals in sync',
 });
 
 test('paid invoices can be edited without losing payment or revision history', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: 'Create invoice', exact: true }).click();
   await page.getByLabel('Client name', { exact: true }).fill('Paid invoice client');
   await page.getByLabel('Description', { exact: true }).fill('Completed fabrication');
@@ -193,7 +193,7 @@ test('paid invoices can be edited without losing payment or revision history', a
 });
 
 test('system numbering is fixed and locked for new documents', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: 'Create invoice', exact: true }).click();
   const invoiceNumber = page.getByLabel('Document number');
   await expect(invoiceNumber).toHaveValue(`I-ITZ-${new Date().getFullYear()}-001`);
@@ -207,7 +207,7 @@ test('system numbering is fixed and locked for new documents', async ({ page }) 
 });
 
 test('clients, catalogue and expenses persist in cloud', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: 'Clients', exact: true }).click();
   await page.getByRole('button', { name: 'Add client', exact: true }).click();
   await page.getByLabel('Client / business name').fill('Real client');
@@ -235,7 +235,7 @@ test('clients, catalogue and expenses persist in cloud', async ({ page }) => {
 test('responsive navigation, template selection and modal keyboard dismissal', async ({ page }) => {
   await mockCloud(page, demoWorkspace());
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/admin');
   await expect(page.getByRole('heading', { name: 'Good work. Clear numbers.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Receivables health' })).toBeVisible();
   await page.screenshot({ path: 'test-results/mobile-overview.png', fullPage: true });
@@ -253,7 +253,7 @@ test('responsive navigation, template selection and modal keyboard dismissal', a
 
 test('dashboard screenshot and unauthenticated API protection', async ({ page, request }) => {
   await mockCloud(page, demoWorkspace());
-  await page.goto('/');
+  await page.goto('/admin');
   await expect(page.getByRole('heading', { name: 'Receivables health' })).toBeVisible();
   await expect(
     page.getByRole('img', {
@@ -283,14 +283,14 @@ test('all devices open the same cloud workspace without a workspace link', async
   context,
 }) => {
   await mockCloud(context, demoWorkspace());
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: 'Invoices', exact: true }).click();
   await page.getByRole('button', { name: /^Edit I-ITZ-.*001$/ }).click();
   await page.getByLabel('Project / reference').fill('Shared across devices');
   await page.getByRole('button', { name: 'Save changes', exact: true }).click();
   await expect(page.locator('.toast')).toContainText('Saved to the shared cloud');
   const second = await context.newPage();
-  await second.goto('/');
+  await second.goto('/admin');
   await second.getByRole('button', { name: 'Invoices', exact: true }).click();
   await expect(second.locator('table')).toContainText('Shared across devices');
   await second.getByRole('button', { name: 'Settings', exact: true }).click();
@@ -313,7 +313,7 @@ test('an expired cloud session prompts for sign-in and preserves local records',
     (data) => localStorage.setItem('itz-studio-local-v1', JSON.stringify(data)),
     localWorkspace,
   );
-  await page.goto('/');
+  await page.goto('/admin');
   await expect(page.getByRole('heading', { name: 'Sign in to ITZ Studio' })).toBeVisible();
   await expect(page.locator('.auth-message')).toContainText('Sign in to access ITZ Studio.');
   expect(workspaceReads).toBe(1);
@@ -354,7 +354,7 @@ test('legacy device records are imported only on explicit request', async ({ pag
     (data) => localStorage.setItem('itz-studio-local-v1', JSON.stringify(data)),
     demoWorkspace(),
   );
-  await page.goto('/');
+  await page.goto('/admin');
   await expect(page.locator('.storage-state')).toContainText('Cloud connected');
   expect(merges).toBe(0);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
@@ -373,9 +373,9 @@ test('cloud conflict prevents a stale tab from overwriting another tab', async (
   page,
   context,
 }) => {
-  await page.goto('/');
+  await page.goto('/admin');
   const second = await context.newPage();
-  await second.goto('/');
+  await second.goto('/admin');
   await second.getByRole('button', { name: 'Clients', exact: true }).click();
   await second.getByRole('button', { name: 'Add client', exact: true }).click();
   await second.getByLabel('Client / business name').fill('Stale tab client');
@@ -395,7 +395,7 @@ test('cloud conflict prevents a stale tab from overwriting another tab', async (
 test('quotation conversion, full payment and backup rejection', async ({ page }) => {
   const w = demoWorkspace();
   await mockCloud(page, w);
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: 'Quotations', exact: true }).click();
   await page.getByRole('button', { name: /^Q-ITZ-/ }).click();
   await page.getByRole('button', { name: 'Convert to invoice' }).click();
@@ -443,7 +443,7 @@ test('long invoices export all rows with multiple measurement schedules', async 
   ];
   d.notes = 'Final verification marker: ITZ-END-OF-DOCUMENT';
   await mockCloud(page, w);
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: /^Invoices/ }).click();
   await page.getByRole('button', { name: /^I-ITZ-.*001$/ }).click();
   const download = page.waitForEvent('download');
@@ -456,7 +456,7 @@ test('cloud failure blocks editing and retry recovers without local fallback', a
   await page.route('**/api/workspace', (r) =>
     r.fulfill({ status: 503, json: { error: 'Cloud workspace unavailable.' } }),
   );
-  await page.goto('/');
+  await page.goto('/admin');
   await expect(page.locator('.auth-message')).toContainText('Cloud workspace unavailable.');
   await page.getByRole('button', { name: 'Close dialog' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -467,7 +467,7 @@ test('cloud failure blocks editing and retry recovers without local fallback', a
   await expect(page.locator('.storage-state')).toContainText('Cloud connected');
 });
 test('a failed save keeps edits in the form and never writes device records', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: 'Create invoice', exact: true }).click();
   await page.getByLabel('Client name', { exact: true }).fill('Unsaved client');
   await page.getByLabel('Description', { exact: true }).fill('Cloud-only service');

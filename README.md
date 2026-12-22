@@ -1,5 +1,22 @@
 # ITZ Business Studio
 
+## Brand system and complete reviewer archive
+
+The owner-supplied `itz .zip` has been integrated across the public website, reviewer, business workspace, client pages and document exports. The original logo pixels and all 13 supplied variants are preserved; lossless derivatives, a social card, shared colour/type/control tokens and an in-app **Source library → Brand assets** area are included.
+
+- [Branding SOP](ITZ_BRANDING_SOP.md): root-level expert brief, delivered before the secondary implementation work.
+- [Brand implementation](branding/IMPLEMENTATION.md): source fidelity, placements, evidence definitions and operational boundaries.
+- [Enhanced brand kit](ITZ_ENHANCED_BRAND_KIT.zip): portable artwork, styles, tokens, source guidance and implementation notes.
+- [Image placement register](docs/image-placement-register.md): all 36 supplied JPEGs have private previews; 22 reviewed photographs appear in the public gallery. The video remains in the private archive.
+
+`/reviewer` now provides 20 workspace invoices/quotations plus two historical quotation summaries, with filtered viewing, individual and combined redacted PDF downloads and CSV export. Its exact dated snapshot separates invoice values, recorded payments, quotation values and owner-confirmed completed-job values. It does not add overlapping measures together or invent missing prices/dates. Refreshing the public snapshot is an explicit review step using `scripts/prepare-reviewer-snapshot.ts`.
+
+Source image previews remain authenticated and uncached. The brand pass did not change financial records or access controls. Frontend deployment still requires access to the original ITZ Vercel project; the local production preview remains the review target.
+
+The public website is at `/`, the investor overview at `/reviewer`, and the authenticated business workspace at `/admin`. The private **Source library** organises the supplied archive and five owner-confirmed completed jobs. Supporting-document uploads are available on business documents and private client links.
+
+See [MVP handoff](docs/mvp-handoff.md) for the 22 December 2026 implementation, connected database changes, verification and deployment status, and [asset catalogue](docs/asset-catalogue.md) for every supplied source.
+
 A complete Next.js workspace for **ITZ Engineering / I.T.Z Metal Works Ltd**. The original company identity, contacts, blue/orange colours, UGX default and engineering measurement schedules are preserved from `ITZ_INVOICESXYZ_updated.html`. That source file remains unchanged.
 
 ## Run locally
@@ -180,7 +197,7 @@ Open **Client Lab** in the workspace navigation. It is a shared cloud design wor
 1. **Prepare:** choose a sliding/casement window, hinged door, double/sliding gate or custom framed panel. Name its intended recipient; this name is fixed for the life of the space. Configure overall dimensions in millimetres, depth, panels, material, finish, glass, infill, grille and mesh. Set client-editable fields and width/height limits. Keep internal notes separate from the public brief.
 2. **Publish:** save the working draft, then publish a revision. Every publication is preserved in history. Saving a draft alone does not update the client view. A previous revision can be loaded into a draft and published again.
 3. **Share:** create a private link valid for 7, 30 or 90 days. Replacing it invalidates the old URL; revoking or archiving blocks future reads and submissions. These are bearer links, without client login or verified identity: anyone holding a URL can use it. Raw tokens remain owner-readable for link recovery; their hashes are also bearer credentials. Hosting logs must redact `/lab/*` and `/api/client-lab/*` paths.
-4. **Explore:** clients see front/angled schematic views, dimension guides and illustrative opening movement. They can adjust permitted specifications, compare changes, name an option and send notes/addition requests. Unsent changes stay in the tab. Network retries reuse an idempotency key; a newer baseline requires explicit comparison and rebase. Submissions return a reference and receipt time. The design page can be printed.
+4. **Explore:** clients can rotate and tilt a 3D concept, switch between front, plan and side views, and try illustrative sliding/hinged opening movement. They can adjust permitted specifications, compare changes, name an option and send notes/addition requests. Unsent changes stay in the tab. Network retries reuse an idempotency key; a newer baseline requires explicit comparison and rebase. Submissions return a reference and receipt time. Download the current concept as a multi-view PDF, SVG drawing or OBJ mesh in millimetres. Exports are labelled as the current concept option, including unsent changes; they do not publish a revision or constitute an approval. The design page can also be printed.
 5. **Review:** inspect each option against its exact original baseline, record private notes, mark it reviewed/shortlisted, or load it into the working draft. Save and publish deliberately to share the next revision. Refresh submissions to collect responses; there is no notification or message delivery service.
 
 Drawings are **concept schematics**, including opening movement. They are not CAD, cutting lists, structural/security certification, prices or fabrication approval. The workshop must check actual openings, profiles, tracks, hinges, clearances, fixings and safety. A submission does not place an order or modify financial documents. Custom panels use the framed-panel model; other geometry can be described in notes for workshop review.
@@ -192,6 +209,21 @@ Limits: 200 active spaces per shared owner, 1,000 publications and 500 submissio
 **Verification:** `tests/client-lab.test.ts` runs actual migrations and tests shared ownership, isolation, publication, permitted changes, immutable snapshots, idempotency and link lifecycle. `tests/e2e/client-lab.spec.ts` uses mocked HTTP responses for the admin workflow and local-only `/lab/fixture` for the client experience, including mobile, retry and revision conflicts. The fixture uses `ITZ_CLIENT_FIXTURES` and is forbidden on Vercel or `ITZ_DEPLOYMENT=production`; never enable fixtures on a public host. Browser mocks are not hosted-persistence evidence. Hosted acceptance must verify both administrators, another account's denial, anonymous table denial, real cross-device submissions, conflicts, expiry/revocation/replacement and security advisors.
 
 ## Source guide
+
+### Client profiles and reporting (22 December 2026)
+
+The implementation extends the existing client ID, issued-document and published-design boundaries. No new database migration or dependency is required for this extension; the existing workspace and Client Lab migrations must already be installed.
+
+1. **Clients:** the setup panel offers **All fix** and **Mr Jesse** as name-only profiles requested by the owner. Their contact details are deliberately blank. Choose **Add all listed profiles**, or add names individually, to save through the normal shared-cloud version check. These names were not found in repository documentation; the legacy HTML's Acme Corporation and the test/demo clients are not imported. Clients referenced in saved documents can be recovered using their original IDs and latest saved snapshot. Conflicting names under one ID require review; names never merge client identities. Existing profiles and issued document snapshots are preserved.
+2. **Client dossier:** open a client's name to see their contact details and document history, start an invoice, open their work/payment reports, or prepare a Client Lab space with the recipient name prefilled. The Lab retains its existing immutable recipient-name boundary; this convenience does not turn names into authorisation IDs or make existing Lab links follow renamed/deleted client records.
+3. **Reports:** filter by client ID, currency and inclusive date range. Issued invoice/quotation values follow issue dates; received payments follow payment dates, including payments against earlier invoices. Receivables and ageing include earlier issued invoices and exclude payments after the selected cut-off. Business reports include paid expenses and net recorded cash movement; client reports omit expenses because they are not client-attributed. Follow-up notes identify overdue invoices and missing payment references. Amounts are calculated with Decimal arithmetic and are never converted or combined across currencies.
+4. **Downloads:** administrators can export a complete PDF and summary, work, payment, balance and expense CSVs. Each existing private document page offers a full report PDF, separate work/payment PDFs, and scoped CSVs for that document only. PDFs include visible measurement schedules and document notes. These exports use the already authorised payload and do not fetch another client's data, audit history, internal design notes or the full workspace. Share additional issued documents through their own private links.
+
+Reports use **current document revisions**, not reconstructed historical accounting. A date cut-off does not undo later document edits or voiding. Work scope means the items quoted or invoiced; it does not certify completed fabrication or delivery. The existing receipts remain the individual payment records. Report exports do not reconcile a bank account or make a statutory profit-and-loss statement.
+
+The profile setup is an authenticated in-app action: implementing this extension does not insert records into the hosted database by itself. Deployment, live profile creation and real client sharing must be verified in the authorised hosted workspace.
+
+Implementation modules: `client-profiles.ts` derives recoverable/starter profiles; `reports.ts` supplies the shared dated projections; `report-pdf.ts` renders paginated financial/work reports; `metalwork-geometry.ts` supplies bounded 3D meshes and projections; `design-pdf.ts` renders multi-view concept sheets. The corresponding components are `client-profiles.tsx`, `report-centre.tsx` and `metalwork-preview.tsx`.
 
 - `src/components/studio.tsx`: workspace navigation, records, reports and persistence.
 - `src/components/client-lab.tsx`: admin design preparation, sharing, revision history and review.

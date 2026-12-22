@@ -65,6 +65,8 @@ import { CompanyForm, RecordModal, type RecordForm } from './record-forms';
 import { ClientLab } from './client-lab';
 import { ClientProfiles } from './client-profiles';
 import { ReportCentre } from './report-centre';
+import { SourceLibrary } from './source-library';
+import { DocumentAttachments } from './document-attachments';
 import { announceSharedChange, useSharedRefresh } from '@/lib/shared-refresh';
 
 type Page =
@@ -75,6 +77,7 @@ type Page =
   | 'Item library'
   | 'Expenses'
   | 'Reports'
+  | 'Source library'
   | 'Templates'
   | 'Client Lab'
   | 'Settings'
@@ -87,6 +90,7 @@ const navigation = [
   { label: 'Item library', icon: Package },
   { label: 'Expenses', icon: Wallet },
   { label: 'Reports', icon: BarChart3 },
+  { label: 'Source library', icon: Upload },
   { label: 'Templates', icon: Palette },
   { label: 'Client Lab', icon: FlaskConical },
 ] as const;
@@ -821,6 +825,7 @@ export function Studio() {
           )}
         </nav>
         <div className="sidebar-bottom">
+          <a className="button" href="/">Public website</a>
           <div className="studio-note">
             <span className="little-cross">+</span>
             <strong>
@@ -1503,6 +1508,7 @@ export function Studio() {
                 </div>
               </>
             )}
+            {page === 'Source library' && <SourceLibrary workspace={w} onSave={commit} onOpenDocument={(id)=>setSelected(id)} />}
             {page === 'Reports' && (
               <ReportCentre
                 workspace={w}
@@ -1978,6 +1984,7 @@ export function Studio() {
           <div className="full-preview print-area">
             <DocumentView doc={selectedDoc} />
           </div>
+          {selectedDoc.status !== 'void' && <DocumentAttachments key={selectedDoc.id} documentId={selectedDoc.id} invoice={selectedDoc.kind === 'invoice'} />}
           {selectedDoc.status !== 'draft' && (
             <section className="audit-trail" aria-labelledby="audit-trail-title">
               <div className="audit-trail-heading">

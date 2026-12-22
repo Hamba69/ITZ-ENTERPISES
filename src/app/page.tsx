@@ -1,4 +1,4 @@
-import { Studio } from '@/components/studio';
+import { PublicHome } from '@/components/public-site';
 export default function Page() {
-  return <Studio />;
+  return <PublicHome />;
 }

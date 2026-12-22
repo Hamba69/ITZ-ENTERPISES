@@ -75,7 +75,7 @@ export function MetalworkPreview({
         aria-labelledby={`${id}-title ${id}-desc`}
         style={{ fontFamily: 'Arial, sans-serif', background: '#f3f7f7' }}
       >
-      <title id={`${id}-title`}>{`${label} / ${design.title}`}</title>
+        <title id={`${id}-title`}>{`${label} / ${design.title}`}</title>
         <desc id={`${id}-desc`}>{summary}</desc>
         <defs>
           <pattern id={`${id}-grid`} width="28" height="28" patternUnits="userSpaceOnUse">

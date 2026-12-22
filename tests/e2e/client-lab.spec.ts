@@ -78,7 +78,7 @@ test('admin prepares a design, publishes, shares, reviews an option and publishe
     }
     return route.fulfill({ json: { id: lab!.id } });
   });
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: 'Client Lab', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Client Lab', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'New design', exact: true }).click();

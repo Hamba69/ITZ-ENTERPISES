@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 test('client page mobile, downloads, comments, keyboard gallery and print', async ({ page }) => {
+  await page.route('**/api/attachments?*', (r) => r.fulfill({ json: { attachments: [] } }));
   await page.setViewportSize({ width: 390, height: 844 });
   const external: string[] = [];
   page.on('request', (r) => {
@@ -31,7 +32,7 @@ test('client page mobile, downloads, comments, keyboard gallery and print', asyn
   await page.getByLabel('Your name').fill('Client');
   await page.getByLabel('Message', { exact: true }).fill('Please confirm.');
   await page.getByRole('button', { name: 'Send comment' }).click();
-  await expect(page.getByRole('status')).toContainText('Your comment was sent');
+  await expect(page.getByRole('status').filter({ hasText: 'Your comment was sent' })).toBeVisible();
   await page.getByRole('button', { name: /Open image 1/ }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('ArrowRight');

@@ -25,7 +25,7 @@ for (const template of templates) {
     doc.font =
       template.id === 'editorial' ? 'serif' : template.id === 'blueprint' ? 'mono' : 'sans';
     await mockCloud(page, w);
-    await page.goto('/');
+    await page.goto('/admin');
     await page.getByRole('button', { name: /^Invoices/ }).click();
     await page.getByRole('button', { name: /^I-ITZ-.*001$/ }).click();
     await expect(page.locator('dialog .document')).toHaveClass(

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
+import { createStorageFixture } from './storage-fixture';
 import { demoWorkspace, emptyWorkspace } from '../src/lib/business';
 import { newLabDesign } from '../src/lib/client-lab';
 import { readAll } from '../src/lib/read-all';
@@ -47,6 +48,7 @@ test('both admins share complete records and only private change revisions are p
       create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;
       grant usage on schema auth to anon,authenticated;grant execute on function auth.uid(),auth.jwt() to anon,authenticated;
       alter default privileges in schema public grant all on tables to anon,authenticated;`);
+    await createStorageFixture(db);
     for (const file of (await readdir(new URL('../supabase/migrations/', import.meta.url)))
       .filter((f) => f.endsWith('.sql'))
       .sort())

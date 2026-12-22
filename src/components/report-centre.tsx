@@ -146,6 +146,7 @@ export function ReportCentre({
       <div className="panel report-filters">
         <Field label="Report client">
           <select
+            aria-label="Report client"
             value={clientId}
             onChange={(e) => {
               onClientChange(e.target.value);
@@ -161,7 +162,11 @@ export function ReportCentre({
           </select>
         </Field>
         <Field label="Report currency">
-          <select value={currency} onChange={(e) => setCurrency(e.target.value as typeof currency)}>
+          <select
+            aria-label="Report currency"
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value as typeof currency)}
+          >
             {currencies.map((c) => (
               <option key={c}>{c}</option>
             ))}

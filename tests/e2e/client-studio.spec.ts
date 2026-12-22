@@ -22,7 +22,7 @@ test('requested profiles persist once, open a dossier and preselect a private de
   await page.route(/\/api\/client-lab(?:\?.*)?$/, (r) =>
     r.fulfill({ json: { labs: [], submissions: [], revisions: [] } }),
   );
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: 'Clients', exact: true }).click();
   await page.getByRole('button', { name: 'Add all listed profiles', exact: true }).click();
   await expect(page.locator('.client-card')).toHaveCount(2);
@@ -48,7 +48,7 @@ test('failed client setup does not show unsaved profiles as saved', async ({ pag
       ? r.fulfill({ json: { data: emptyWorkspace(), version: 1 } })
       : r.fulfill({ status: 409, json: { error: 'Workspace changed on another device.' } }),
   );
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: 'Clients', exact: true }).click();
   await page.getByRole('button', { name: 'Add All fix', exact: true }).click();
   await expect(page.getByText('Profiles were not saved.', { exact: false })).toBeVisible();
@@ -90,7 +90,7 @@ test('admin reports stay scoped by client ID and download financial and work rec
     w.documents.push(d);
   }
   await mockCloud(page, w);
-  await page.goto('/');
+  await page.goto('/admin');
   await page.getByRole('button', { name: 'Reports', exact: true }).click();
   await page.getByLabel('Report client', { exact: true }).selectOption(a.id);
   await expect(page.locator('.stats-grid')).toContainText('700');
@@ -108,7 +108,7 @@ test('admin reports stay scoped by client ID and download financial and work rec
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('.report-filters')).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: 'test-results/reports-mobile.png', fullPage: true });
 });
 test('client report and 3D layout exports work on mobile', async ({ page }) => {
@@ -144,6 +144,6 @@ test('client report and 3D layout exports work on mobile', async ({ page }) => {
     expect(download.suggestedFilename()).toContain(extension);
     await download.saveAs(`test-results/metalwork-concept${extension}`);
   }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: 'test-results/metalwork-mobile.png', fullPage: true });
 });

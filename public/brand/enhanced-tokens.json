@@ -1,0 +1,57 @@
+{
+  "color": {
+    "brand-navy": "#010A45",
+    "brand-royal": "#0B2384",
+    "brand-steel": "#C9CFD9",
+    "brand-orange": "#B9431D",
+    "action-hover": "#963413",
+    "surface-page": "#F4F5F7",
+    "surface-raised": "#FFFFFF",
+    "text-primary": "#1B2540",
+    "text-secondary": "#526078",
+    "border-default": "#D5DAE3",
+    "border-control": "#737F95",
+    "state-success": "#1D6B45",
+    "state-warning": "#8A5300",
+    "state-error": "#B3202E",
+    "state-info": "#0B5A8F",
+    "accent-on-dark": "#FFB58C",
+    "focus-on-dark": "#B3C5FF",
+    "surface-tint": "#E9EDF6"
+  },
+  "dark": {
+    "surface-page": "#010A45",
+    "surface-raised": "#0D174F",
+    "text-primary": "#FFFFFF",
+    "text-secondary": "#C9CFD9"
+  },
+  "space": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96
+  ],
+  "radius": {
+    "control": 4,
+    "panel": 8
+  },
+  "font": "Work Sans",
+  "typography": {
+    "family": "Work Sans",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ],
+    "body": 16,
+    "label": 14,
+    "display": "clamp(42px, 5.9vw, 88px)"
+  },
+  "source": "Owner supplied ITZ brand kit, extended for the four product surfaces"
+}

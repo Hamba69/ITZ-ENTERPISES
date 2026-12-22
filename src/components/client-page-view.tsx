@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { DocumentView } from './document-view';
 import { ClientReportDownloads } from './report-centre';
+import { DocumentAttachments } from './document-attachments';
 import { formatDate, money, statusOf, totals } from '@/lib/business';
 import { commentInput, type ClientPageData, type GalleryMedia } from '@/lib/client-links';
 import './client-page.css';
@@ -165,6 +166,7 @@ export function ClientPageView({ data, token }: { data: ClientPageData; token: s
       <div className="cp-shell">
         <header className="cp-header">
           <span className="cp-wordmark">
+            <img src="/brand/logo/helmet.webp" width={44} height={44} alt="" />
             ITZ<span> ENGINEERING</span>
           </span>
           <span>PRIVATE CLIENT COPY</span>
@@ -246,6 +248,9 @@ export function ClientPageView({ data, token }: { data: ClientPageData; token: s
               ))}
             </div>
           </section>
+        )}
+        {!voided && (
+          <DocumentAttachments documentId={doc.id} token={token} invoice={doc.kind === 'invoice'} />
         )}
         {!voided && <ClientReportDownloads document={doc} />}
         {!voided && data.gallery && <Gallery {...data.gallery} />}
