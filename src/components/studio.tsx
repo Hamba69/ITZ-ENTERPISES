@@ -408,6 +408,7 @@ export function Studio() {
     setEditor(null);
     if (p !== page) setCompanyDirty(false);
     setPage(p);
+    if (p !== 'Client Lab') setDesignRecipient('');
     setQuery('');
     setFilter('all');
     setMobile(false);
