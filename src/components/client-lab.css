@@ -1253,3 +1253,11 @@
     margin-top: 20px;
   }
 }
+.metalwork-camera { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 20px; border-top: 1px solid #dce5e9; }
+.metalwork-camera label { flex: 1 1 150px; font-size: 12px; color: #426074; }
+.metalwork-camera label b { float: right; }
+.metalwork-camera input { display: block; width: 100%; margin-top: 8px; accent-color: #126773; }
+.metalwork-downloads { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 20px 12px; }
+.metalwork-export-note { margin: 0; padding: 0 20px 18px; font-size: 12px; line-height: 1.6; color: #506c7c; }
+.metalwork-viewer .error { padding: 0 20px; }
+@media print { .metalwork-camera, .metalwork-downloads, .metalwork-export-note { display: none; } }

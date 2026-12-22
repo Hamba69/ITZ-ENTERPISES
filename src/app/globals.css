@@ -3824,3 +3824,21 @@ small {
     margin-right: 0;
   }
 }
+/* Client dossiers and scoped reporting use the existing studio design tokens. */
+.profile-setup { margin: 22px; padding: 24px; border: 1px solid #c6dce2; border-radius: 14px; background: linear-gradient(115deg, #edf6f5, #f7f9fc); }
+.profile-setup h3 { margin: 6px 0; }
+.profile-setup p { color: #506676; font-size: 14px; }
+.profile-candidates { display: grid; gap: 12px; margin: 20px 0; }
+.profile-candidates > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid #d4e2e5; }
+.profile-candidates small, .profile-block { display: block; margin-top: 4px; color: #5d7180; font-size: 12px; }
+.profile-name { display: flex; align-items: center; gap: 8px; text-align: left; color: inherit; font: inherit; font-weight: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.profile-name:hover { color: #0a4d8c; }
+.profile-message { padding: 0 22px; }
+.profile-detail .actions { flex-wrap: wrap; margin: 16px 0; }
+.report-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 20px; margin-bottom: 22px; }
+.report-filters .field { flex: 1 1 155px; min-width: 0; margin: 0; }
+.report-filters .field:first-child { flex: 2 1 230px; }
+.report-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 26px; }
+.report-downloads button { min-height: 42px; }
+.report-footnote p { margin: 6px 0; }
+@media (max-width: 600px) { .profile-setup { margin: 12px; padding: 16px; } .profile-candidates > div { align-items: start; flex-direction: column; } .report-downloads button { flex: 1 1 150px; } .report-filters { padding: 14px; gap: 12px; } }

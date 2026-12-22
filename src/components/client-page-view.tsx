@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { DocumentView } from './document-view';
+import { ClientReportDownloads } from './report-centre';
 import { formatDate, money, statusOf, totals } from '@/lib/business';
 import { commentInput, type ClientPageData, type GalleryMedia } from '@/lib/client-links';
 import './client-page.css';
@@ -246,6 +247,7 @@ export function ClientPageView({ data, token }: { data: ClientPageData; token: s
             </div>
           </section>
         )}
+        {!voided && <ClientReportDownloads document={doc} />}
         {!voided && data.gallery && <Gallery {...data.gallery} />}
         <section className="cp-section">
           <p className="cp-kicker">PROJECT CORRESPONDENCE</p>

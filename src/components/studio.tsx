@@ -63,6 +63,8 @@ import { ClientLinkDialog, emptyLinks, linkAction, type LinkState } from './clie
 import { DocumentEditor } from './document-editor';
 import { CompanyForm, RecordModal, type RecordForm } from './record-forms';
 import { ClientLab } from './client-lab';
+import { ClientProfiles } from './client-profiles';
+import { ReportCentre } from './report-centre';
 import { announceSharedChange, useSharedRefresh } from '@/lib/shared-refresh';
 
 type Page =
@@ -190,6 +192,8 @@ export function Studio() {
   const [currency, setCurrency] = useState<Currency>('UGX');
   const [editor, setEditorState] = useState<Invoice | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [reportClient, setReportClient] = useState('');
+  const [designRecipient, setDesignRecipient] = useState('');
   const [recordForm, setRecordFormState] = useState<RecordForm | null>(null);
   const [authOpen, setAuthOpen] = useState(true);
   const [authMode, setAuthMode] = useState<'signin' | 'reset' | 'update'>('signin');
@@ -944,7 +948,11 @@ export function Studio() {
         ) : (
           <main className="main-content">
             {page === 'Client Lab' && cloudLoaded && !authOpen && (
-              <ClientLab clients={w.clients} onDirtyChange={setLabDirty} />
+              <ClientLab
+                clients={w.clients}
+                initialRecipient={designRecipient}
+                onDirtyChange={setLabDirty}
+              />
             )}
             {page === 'Overview' && (
               <>
@@ -1344,68 +1352,25 @@ export function Studio() {
                     </div>
                   </div>
                   {page === 'Clients' ? (
-                    <div className="client-grid">
-                      {w.clients
-                        .filter((c) =>
-                          `${c.name} ${c.email}`.toLowerCase().includes(query.toLowerCase()),
-                        )
-                        .map((c) => (
-                          <div className="client-card" key={c.id}>
-                            <div className="client-head">
-                              <span className="client-avatar">
-                                {c.name.slice(0, 2).toUpperCase()}
-                              </span>
-                              <button
-                                className="icon-button"
-                                aria-label={`Edit ${c.name}`}
-                                onClick={() => setRecordForm({ kind: 'client', record: c })}
-                              >
-                                <Pencil size={16} />
-                              </button>
-                            </div>
-                            <h3>{c.name}</h3>
-                            <p>{c.email || 'No email added'}</p>
-                            <p>{c.phone || 'No phone added'}</p>
-                            <p className="muted preserve">{c.address || 'No address added'}</p>
-                            <div className="client-foot">
-                              <span>
-                                {w.documents.filter((d) => d.client.id === c.id).length} documents
-                              </span>
-                              <button
-                                className="text-button"
-                                onClick={() => setEditor({ ...newDocument(w), client: { ...c } })}
-                              >
-                                Create invoice <ArrowUpRight size={14} />
-                              </button>
-                              <button
-                                className="icon-button danger"
-                                aria-label={`Delete ${c.name}`}
-                                onClick={() => {
-                                  if (
-                                    window.confirm(
-                                      'Remove this client from your book? Existing documents keep their client details.',
-                                    )
-                                  )
-                                    commit({
-                                      ...w,
-                                      clients: w.clients.filter((x) => x.id !== c.id),
-                                    });
-                                }}
-                              >
-                                <Trash2 size={14} />
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      {!w.clients.filter((c) =>
-                        `${c.name} ${c.email}`.toLowerCase().includes(query.toLowerCase()),
-                      ).length && (
-                        <Empty
-                          title="No clients here yet"
-                          description="Add your first client or adjust your search."
-                        />
-                      )}
-                    </div>
+                    <ClientProfiles
+                      workspace={w}
+                      query={query}
+                      onSave={commit}
+                      onEdit={(c) => setRecordForm({ kind: 'client', record: c })}
+                      onInvoice={(c) => setEditor({ ...newDocument(w), client: { ...c } })}
+                      onReport={(id) => {
+                        setReportClient(id);
+                        go('Reports');
+                      }}
+                      onDesign={(c) => {
+                        setDesignRecipient(c.name);
+                        go('Client Lab');
+                      }}
+                      onDocument={(d) => {
+                        go(d.kind === 'invoice' ? 'Invoices' : 'Quotations');
+                        setSelected(d.id);
+                      }}
+                    />
                   ) : (
                     <div className="table-scroll">
                       <table className="data-table">
@@ -1538,96 +1503,21 @@ export function Studio() {
               </>
             )}
             {page === 'Reports' && (
-              <>
-                <SectionTitle
-                  eyebrow="A CLEARER VIEW OF THE BUSINESS"
-                  title="Follow the money."
-                  description="Recorded cash movement, grouped by currency. No exchange-rate assumptions."
-                  actions={
-                    <>
-                      {currencySelect}
-                      <button className="button" onClick={exportCsv}>
-                        <Download size={16} />
-                        Export documents CSV
-                      </button>
-                    </>
-                  }
-                />
-                <div className="stats-grid">
-                  <Stat
-                    label="Cash received"
-                    value={money(received, currency)}
-                    detail="All recorded invoice payments"
-                    accent
-                  />
-                  <Stat
-                    label="Expenses paid"
-                    value={money(expenses, currency)}
-                    detail="All recorded cash expenses"
-                  />
-                  <Stat
-                    label="Net cash movement"
-                    value={money(received - expenses, currency)}
-                    detail="Payments received less expenses"
-                  />
-                  <Stat
-                    label="Receivables"
-                    value={money(outstanding, currency)}
-                    detail="Issued invoices still outstanding"
-                  />
-                </div>
-                <div className="reports-grid">
-                  <div className="panel report-panel">
-                    <h2>The last six months</h2>
-                    <p className="muted">Payments received and expenses paid · {currency}</p>
-                    <CashChart workspace={w} currency={currency} />
-                  </div>
-                  <div className="panel report-panel">
-                    <h2>Spending by category</h2>
-                    <p className="muted">All time · {currency}</p>
-                    {['Materials', 'Labour', 'Transport', 'Equipment', 'Utilities', 'Other'].map(
-                      (c) => {
-                        const n = w.expenses
-                          .filter((e) => e.currency === currency && e.category === c)
-                          .reduce((a, e) => a + e.amount, 0);
-                        return (
-                          <div className="category-row" key={c}>
-                            <div>
-                              <span>{c}</span>
-                              <strong>{money(n, currency)}</strong>
-                            </div>
-                            <div className="meter">
-                              <span
-                                style={{ width: (expenses ? (n / expenses) * 100 : 0) + '%' }}
-                              />
-                            </div>
-                          </div>
-                        );
-                      },
-                    )}
-                  </div>
-                </div>
-                <div className="panel">
-                  <div className="panel-heading">
-                    <div>
-                      <h2>Needs a follow-up</h2>
-                      <p>Overdue balances in {currency}.</p>
-                    </div>
-                  </div>
-                  {overdue.length ? (
-                    documentTable(overdue)
-                  ) : (
-                    <Empty
-                      title="Nothing overdue"
-                      description="There are no overdue issued invoices in this currency."
-                    />
-                  )}
-                </div>
-                <p className="report-footnote">
-                  This is a cash overview, not a statutory profit-and-loss statement. Drafts,
-                  quotations and void documents are excluded. Tax is included in invoice totals.
-                </p>
-              </>
+              <ReportCentre
+                workspace={w}
+                clientId={reportClient}
+                onClientChange={setReportClient}
+                onDocument={(id) => {
+                  go('Invoices');
+                  setSelected(id);
+                }}
+                extra={
+                  <button className="button" onClick={exportCsv}>
+                    <Download size={16} />
+                    Export documents CSV
+                  </button>
+                }
+              />
             )}
             {page === 'Templates' && (
               <>

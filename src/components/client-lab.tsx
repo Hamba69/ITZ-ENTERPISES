@@ -32,9 +32,11 @@ import { announceSharedChange, useSharedRefresh } from '@/lib/shared-refresh';
 
 export function ClientLab({
   clients,
+  initialRecipient = '',
   onDirtyChange,
 }: {
   clients: { id: string; name: string }[];
+  initialRecipient?: string;
   onDirtyChange?: (dirty: boolean) => void;
 }) {
   const [labs, setLabs] = useState<LabRecord[]>([]);
@@ -48,8 +50,8 @@ export function ClientLab({
   const [error, setError] = useState('');
   const [refreshError, setRefreshError] = useState('');
   const [notice, setNotice] = useState('');
-  const [createOpen, setCreateOpen] = useState(false);
-  const [recipient, setRecipient] = useState('');
+  const [createOpen, setCreateOpen] = useState(!!initialRecipient);
+  const [recipient, setRecipient] = useState(initialRecipient);
   const [template, setTemplate] = useState<LabDesign['template']>('sliding-window');
   const [archived, setArchived] = useState(false);
   const [days, setDays] = useState<7 | 30 | 90>(30);
